@@ -57,3 +57,31 @@ fn html_becomes_the_markdown_of_the_php() {
 fn markdown_becomes_the_html_of_the_php() {
     compare("markdownToHtml", |text| json!(content_helper::markdown_to_html(text)));
 }
+
+/// `php-strip-tags.json` is the measurement of `@blackcube/php-compat`: `strip_tags()` on a corpus, for each of a list of
+/// allowed tags.
+#[test]
+fn the_allowed_tags_are_kept_as_the_php_does() {
+    let measured = include_str!("support/php-strip-tags.json");
+    let measured: Value = serde_json::from_str(measured).expect("the measurement parses");
+    let mut compared = 0;
+
+    for (index, allowed) in measured["allowed"].as_array().expect("the tags").iter().enumerate() {
+        let allowed = match allowed {
+            Value::Null => Some(Vec::new()),
+            Value::Array(names) => Some(names.iter().map(|name| name.as_str().expect("a name")).collect()),
+            // A text of tags: the function takes names
+            _ => None,
+        };
+
+        for case in measured["stripped"].as_array().expect("the cases") {
+            if let Some(allowed) = &allowed {
+                let given = content_helper::strip_tags(case[0].as_str().expect("a text"), allowed);
+
+                assert_eq!(json!(given), case[1][index], "{}, {allowed:?}", case[0]);
+                compared += 1;
+            }
+        }
+    }
+    println!("{compared} compared");
+}

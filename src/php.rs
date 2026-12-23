@@ -75,7 +75,13 @@ enum Strip {
 
 /// `strip_tags()`, read character by character as PHP does: a `<` followed by a space is text, a `>` between quotes does
 /// not close a tag, a tag left open takes the rest of the text.
-pub fn strip_tags(text: &str) -> String {
+///
+/// * `allowed` — the names of the tags to keep, written as they are in the text
+pub fn strip_tags(text: &str, allowed: &[&str]) -> String {
+    let allowed = allowed
+        .iter()
+        .map(|name| format!("<{}>", name.to_ascii_lowercase()))
+        .collect::<String>();
     let characters: Vec<char> = text.chars().collect();
     let at = |position: usize| characters.get(position).copied();
     let before = |position: usize, word: &str| {
@@ -88,6 +94,7 @@ pub fn strip_tags(text: &str) -> String {
                 .eq(word.chars())
     };
     let mut stripped = String::with_capacity(text.len());
+    let mut tag = String::new();
     let mut state = Strip::Text;
     let mut depth = 0_usize;
     let mut brackets = 0_i64;
@@ -107,17 +114,28 @@ pub fn strip_tags(text: &str) -> String {
             match state {
                 Strip::Text => match character {
                     '<' if quote.is_none() && is_before_space => stripped.push(character),
-                    '<' if quote.is_none() => state = Strip::Tag,
+                    '<' if quote.is_none() => {
+                        state = Strip::Tag;
+                        tag.push(character);
+                    }
                     '<' | '\0' => {}
                     '>' if quote.is_some() => {}
                     _ => stripped.push(character),
                 },
                 Strip::Tag => match character {
-                    '<' if quote.is_none() && is_before_space == false => depth += 1,
+                    '<' if quote.is_none() && is_before_space => tag.push(character),
+                    '<' if quote.is_none() => depth += 1,
+                    '<' => {}
                     '>' if is_closing && (is_xml == false || previous != Some('-')) => {
                         is_xml = false;
                         state = Strip::Text;
+                        tag.push(character);
+                        if is_allowed_tag(&tag, &allowed) {
+                            stripped.push_str(&tag);
+                        }
+                        tag.clear();
                     }
+                    '>' => {}
                     '!' if previous == Some('<') => {
                         state = Strip::Declaration;
                         last = character;
@@ -126,15 +144,23 @@ pub fn strip_tags(text: &str) -> String {
                         brackets = 0;
                         state = Strip::Php;
                     }
-                    _ if is_quote => quote = toggled(quote, character),
-                    _ => {}
+                    '\0' => {}
+                    _ => {
+                        if is_quote {
+                            quote = toggled(quote, character);
+                        }
+                        tag.push(character);
+                    }
                 },
                 Strip::Php => match character {
                     '(' | ')' if matches!(last, '"' | '\'') == false => {
                         last = character;
                         brackets += if character == '(' { 1 } else { -1 };
                     }
-                    '>' if is_closing && brackets == 0 && last != '"' && previous == Some('?') => state = Strip::Text,
+                    '>' if is_closing && brackets == 0 && last != '"' && previous == Some('?') => {
+                        state = Strip::Text;
+                        tag.clear();
+                    }
                     'l' | 'L' if position > 4 && before(position, "<?xm") => {
                         state = Strip::Tag;
                         is_xml = true;
@@ -150,7 +176,10 @@ pub fn strip_tags(text: &str) -> String {
                     _ => {}
                 },
                 Strip::Declaration => match character {
-                    '>' if is_closing => state = Strip::Text,
+                    '>' if is_closing => {
+                        state = Strip::Text;
+                        tag.clear();
+                    }
                     '-' if position >= 2 && before(position, "!-") => state = Strip::Comment,
                     'e' | 'E' if position > 6 && before(position, "doctyp") => state = Strip::Tag,
                     _ if is_quote && previous != Some('\\') => quote = toggled(quote, character),
@@ -159,6 +188,7 @@ pub fn strip_tags(text: &str) -> String {
                 Strip::Comment => {
                     if character == '>' && quote.is_none() && before(position, "--") {
                         state = Strip::Text;
+                        tag.clear();
                     }
                 }
             }
@@ -166,6 +196,35 @@ pub fn strip_tags(text: &str) -> String {
     }
 
     stripped
+}
+
+/// Whether a tag is one of the allowed ones, as `php_tag_find()` says: `</p>`, `<p class="x">` and `<p/>` are `<p>`, which
+/// is searched in the allowed tags as a piece of text.
+fn is_allowed_tag(tag: &str, allowed: &str) -> bool {
+    let characters = tag.chars().collect::<Vec<char>>();
+    let mut name = String::new();
+    let mut is_named = false;
+    let mut is_read = false;
+
+    for (position, character) in characters.iter().copied().enumerate() {
+        if is_read == false {
+            match character {
+                '<' => name.push(character),
+                '>' => is_read = true,
+                ' ' | '\t'..='\r' => is_read = is_named,
+                _ => {
+                    let is_after_opening = position >= 1 && characters[position - 1] == '<';
+
+                    is_named = true;
+                    if character != '/' || (is_after_opening == false && characters.get(position + 1) != Some(&'>')) {
+                        name.push(character.to_ascii_lowercase());
+                    }
+                }
+            }
+        }
+    }
+
+    allowed.contains(&format!("{name}>"))
 }
 
 fn toggled(quote: Option<char>, character: char) -> Option<char> {

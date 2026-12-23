@@ -4,7 +4,9 @@ use std::sync::LazyLock;
 
 use regex::{Captures, Regex};
 
-use crate::php::{ASCII_SPACE, SPACE, html_entity_decode, pattern, strip_tags, trim};
+use crate::php::{ASCII_SPACE, SPACE, html_entity_decode, pattern, trim};
+
+pub use crate::php::strip_tags;
 
 type Rules = Vec<(Regex, &'static str)>;
 
@@ -125,7 +127,7 @@ pub fn html_to_markdown(html: &str) -> String {
 
         format!("<{tag}>{}</{tag}>", QUILL_KIND.replace_all(&list[1], ""))
     });
-    let markdown = strip_tags(&apply(&HTML_TO_MARKDOWN, markdown.into_owned()));
+    let markdown = strip_tags(&apply(&HTML_TO_MARKDOWN, markdown.into_owned()), &[]);
 
     trim(&apply(&MARKDOWN_CLEANING, markdown)).to_owned()
 }
