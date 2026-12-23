@@ -111,18 +111,12 @@ async fn compare_all(database: &DatabaseConnection, measured: &Value, records: &
         records.query()
     })
     .await;
-    compare::<global_xeo::Entity>(&mut report, &database, measured, "GlobalXeo", |records| {
-        records.query()
-    })
-    .await;
+    compare::<global_xeo::Entity>(&mut report, &database, measured, "GlobalXeo", |records| records.query()).await;
     compare::<host::Entity>(&mut report, &database, measured, "Host", |records| records.query()).await;
     compare::<language::Entity>(&mut report, &database, measured, "Language", |records| records.query()).await;
     compare::<llm_menu::Entity>(&mut report, &database, measured, "LlmMenu", |records| records.query()).await;
     compare::<menu::Entity>(&mut report, &database, measured, "Menu", |records| records.query()).await;
-    compare::<parameter::Entity>(&mut report, &database, measured, "Parameter", |records| {
-        records.query()
-    })
-    .await;
+    compare::<parameter::Entity>(&mut report, &database, measured, "Parameter", |records| records.query()).await;
     compare::<schema_schema::Entity>(&mut report, &database, measured, "SchemaSchema", |records| {
         records.query()
     })
@@ -130,10 +124,7 @@ async fn compare_all(database: &DatabaseConnection, measured: &Value, records: &
     compare::<sitemap::Entity>(&mut report, &database, measured, "Sitemap", |records| records.query()).await;
     compare::<slug::Entity>(&mut report, &database, measured, "Slug", |records| records.query()).await;
     compare::<tag::Entity>(&mut report, &database, measured, "Tag", |records| records.query()).await;
-    compare::<tag_author::Entity>(&mut report, &database, measured, "TagAuthor", |records| {
-        records.query()
-    })
-    .await;
+    compare::<tag_author::Entity>(&mut report, &database, measured, "TagAuthor", |records| records.query()).await;
     compare::<tag_bloc::Entity>(&mut report, &database, measured, "TagBloc", |records| records.query()).await;
     compare::<tag_translation_group::Entity>(&mut report, &database, measured, "TagTranslationGroup", |records| {
         records.query()
@@ -264,13 +255,9 @@ async fn compare_all(database: &DatabaseConnection, measured: &Value, records: &
         owner.authors(records)
     })
     .await;
-    compare::<tag_translation_group::Entity>(
-        &mut report,
-        &database,
-        measured,
-        "Tag.tagTranslationGroup",
-        |records| owner.translation_group(records),
-    )
+    compare::<tag_translation_group::Entity>(&mut report, &database, measured, "Tag.tagTranslationGroup", |records| {
+        owner.translation_group(records)
+    })
     .await;
     compare::<tag::Entity>(&mut report, &database, measured, "Tag.translations", |records| {
         owner.translations(records)
@@ -340,13 +327,9 @@ async fn compare_all(database: &DatabaseConnection, measured: &Value, records: &
     .await;
 
     let owner = owner_of::<r#type::Entity>(&database, "id = 3").await;
-    compare::<type_elastic_schema::Entity>(
-        &mut report,
-        &database,
-        measured,
-        "Type.typeElasticSchemas",
-        |records| owner.type_elastic_schemas(records),
-    )
+    compare::<type_elastic_schema::Entity>(&mut report, &database, measured, "Type.typeElasticSchemas", |records| {
+        owner.type_elastic_schemas(records)
+    })
     .await;
 
     let owner = owner_of::<type_elastic_schema::Entity>(&database, "typeId = 3 AND elasticSchemaId = 4").await;
@@ -470,13 +453,9 @@ async fn compare_all(database: &DatabaseConnection, measured: &Value, records: &
         owner.host(records)
     })
     .await;
-    compare::<elastic_schema::Entity>(
-        &mut report,
-        &database,
-        measured,
-        "GlobalXeo.elasticSchema",
-        |records| owner.elastic_schema(records),
-    )
+    compare::<elastic_schema::Entity>(&mut report, &database, measured, "GlobalXeo.elasticSchema", |records| {
+        owner.elastic_schema(records)
+    })
     .await;
 
     let owner = owner_of::<menu::Entity>(&database, "id = 10").await;

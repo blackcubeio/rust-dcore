@@ -30,6 +30,10 @@ impl ElasticSchemas {
         Self { schemas }
     }
 
+    pub fn iter(&self) -> impl Iterator<Item = &ElasticSchema> {
+        self.schemas.values()
+    }
+
     pub fn get(&self, id: i64) -> Option<&ElasticSchema> {
         self.schemas.get(&id)
     }

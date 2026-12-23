@@ -11,8 +11,10 @@ use sea_orm::{ColumnTrait, DatabaseConnection};
 use serde_json::{Value, json};
 use support::{dcore, fixture, insert_rows, measured_rows, node};
 
+type MeasuredContent = (&'static str, &'static str, Option<i64>, Option<i64>, &'static str, bool);
+
 /// The contents of the measure: their label, name, slug, type, language and whether they are active.
-const CONTENTS: [(&str, &str, Option<i64>, Option<i64>, &str, bool); 11] = [
+const CONTENTS: [MeasuredContent; 11] = [
     ("about", "About", Some(1), Some(1), "fr", true),
     ("contact", "Contact", Some(2), Some(2), "fr", true),
     ("noSlug", "No slug", None, Some(1), "fr", true),

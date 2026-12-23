@@ -4,7 +4,7 @@ use chrono::NaiveDateTime;
 use sea_orm::entity::prelude::*;
 use serde::{Deserialize, Serialize};
 
-use crate::entity::{DcoreEntity, dcore_table};
+use crate::entity::{DcoreEntity, dated_model, dcore_table};
 
 dcore_table!("xeos");
 
@@ -38,7 +38,7 @@ pub struct Model {
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
 pub enum Relation {}
 
-impl ActiveModelBehavior for ActiveModel {}
+dated_model!();
 
 impl DcoreEntity for Entity {
     fn date_update_column() -> Column {

@@ -3,6 +3,7 @@
 use std::collections::HashMap;
 use std::sync::{LazyLock, OnceLock, RwLock};
 
+use chrono::{NaiveDateTime, SubsecRound, Utc};
 use sea_orm::{EntityTrait, QueryOrder, Select};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
@@ -49,6 +50,48 @@ macro_rules! dcore_table {
 }
 
 pub(crate) use dcore_table;
+
+/// Now, as the `DATETIME` columns keep it: in UTC, to the second.
+pub(crate) fn now() -> NaiveDateTime {
+    Utc::now().naive_utc().trunc_subsecs(0)
+}
+
+/// The dates of a row that is written: the one of its creation, and the one of its update the cache is checked against.
+macro_rules! with_dates {
+    () => {
+        fn dated(mut model: ActiveModel, is_new: bool) -> ActiveModel {
+            let now = $crate::entity::now();
+
+            if is_new && model.date_create.is_not_set() {
+                model.date_create = sea_orm::ActiveValue::Set(now);
+            }
+            model.date_update = sea_orm::ActiveValue::Set(Some(now));
+
+            model
+        }
+    };
+}
+
+pub(crate) use with_dates;
+
+/// A table whose rows carry their dates, and nothing else to do when they are written.
+macro_rules! dated_model {
+    () => {
+        $crate::entity::with_dates!();
+
+        #[async_trait::async_trait]
+        impl ActiveModelBehavior for ActiveModel {
+            async fn before_save<C>(self, _db: &C, insert: bool) -> Result<Self, DbErr>
+            where
+                C: ConnectionTrait,
+            {
+                Ok(dated(self, insert))
+            }
+        }
+    };
+}
+
+pub(crate) use dated_model;
 
 /// A table of the CMS. A column a table does not have makes the scope that reads it do nothing.
 pub trait DcoreEntity: EntityTrait<Model: Clone + DeserializeOwned + Serialize + Send + Sync> {
