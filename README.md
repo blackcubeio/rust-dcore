@@ -5,6 +5,9 @@ read, the links and the routes of the elements, the SEO. The port of `blackcube/
 database the PHP creates and migrates, and gives for the same database what the PHP gives. No web framework. MySQL and
 MariaDB.
 
+Documentation: [docs/](https://github.com/blackcubeio/rust-dcore/blob/main/docs/index.md) for developers,
+[llm-doc/](https://github.com/blackcubeio/rust-dcore/blob/main/llm-doc/index.md) for LLMs — both shipped in the crate.
+
 ## Installation
 
 ```toml
@@ -55,15 +58,12 @@ async fn read(database: DatabaseConnection) -> Result<(), DcoreError> {
 
 | | |
 |---|---|
-| Records | `scope.entities()`, `scope.models()`; `query()`, `navigate()`, `element()`, `url()`, `search_contents()`, `search_tags()` |
-| Scopes of a query | `active()`, `language()`, `at_date()`, `available()`, `publishable()`, `cache()` |
-| Free properties | `ElasticSchemas::read()` gives the ones of a content, a tag, a bloc, by the schema of the record |
-| Writing | the active models of sea-orm, which keep their dates and the tree; `ordered_blocs()`, `ordered_authors()`, `sync_tags()`, `link_translation()`, `delete_with_belongings()` |
-| SEO | `xeo()`, `json_ld()`, `robots()`, `sitemap()`, `markdown()`, `llms()`, `llms_full()` |
-| Files | the trait `FileUrls`: the application gives the URL of a stored file |
-
-A deletion that takes the slug, the blocs and the translation group with it is `delete_with_belongings()`; the
-`delete()` of sea-orm deletes one row.
+| [docs/installation.md](docs/installation.md) | Install, `Dcore`, the scope of a request, the cache, the time zone, the tests |
+| [docs/models.md](docs/models.md) | The 25 tables, their relations, the free properties, the trees, what is written |
+| [docs/queries.md](docs/queries.md) | The scopes, the cache of the results, the search, the pagination |
+| [docs/links.md](docs/links.md) | Slugs, links, routes of the elements, hosts, parameters |
+| [docs/seo.md](docs/seo.md) | Metadata, JSON-LD, robots, sitemap, markdown, llms.txt |
+| [docs/files.md](docs/files.md) | The URLs of the stored files |
 
 ## Related packages
 

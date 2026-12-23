@@ -4,9 +4,10 @@
 
 mod support;
 
+use blackcube_dcore::hazeltree::HazeltreeActiveModel;
 use blackcube_dcore::models::*;
 use blackcube_dcore::{Dcore, DcoreEntity, DcoreError, DcoreScope};
-use sea_orm::{ActiveModelTrait, ActiveValue::Set, ColumnTrait, Order};
+use sea_orm::{ActiveModelTrait, ActiveValue::Set, ColumnTrait, Order, TryIntoModel};
 use serde_json::{Value, json};
 use support::{dcore, execute, fixture, insert_rows, node};
 
@@ -628,6 +629,8 @@ async fn a_search_finds_what_the_php_finds() {
                 .expect("the tags");
             let tags = tags.into_iter().map(|tag| tag.name).collect::<Vec<String>>();
 
+            let found = records.search_contents(search).await.expect("a query");
+            assert_eq!(found.count().await.expect("a count"), contents.len() as u64, "{search}");
             assert_eq!(
                 contents.first(),
                 expected(&format!("content, {kind}")).first(),
@@ -641,4 +644,24 @@ async fn a_search_finds_what_the_php_finds() {
             assert_eq!(sorted(tags), sorted(expected(&format!("tag, {kind}"))), "{search}");
         }
     }
+}
+
+#[tokio::test]
+async fn an_element_is_written_under_another() {
+    let (dcore, _guard) = dcore().await;
+    let database = dcore.database();
+    let root = content::ActiveModel {
+        name: Set(Some("Root".to_owned())),
+        ..Default::default()
+    };
+    let mut root = content::ActiveModel::from(root.insert(database).await.expect("a content"));
+    let mut about = content::ActiveModel {
+        name: Set(Some("About".to_owned())),
+        ..Default::default()
+    };
+
+    about.save_into(database, &mut root).await.expect("a child");
+    let about = about.try_into_model().expect("a content");
+    assert_eq!((about.path.as_str(), about.level), ("1.1", 2));
+    assert_eq!(about.date_update, Some(about.date_create));
 }

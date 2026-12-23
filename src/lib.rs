@@ -39,7 +39,23 @@ pub use records::{Records, RecordsKind};
 pub use scoped_query::ScopedQuery;
 pub use seo::{Alternate, Site, Xeo};
 
-/// The examples of the README, compiled by the tests.
+/// The examples of the README and of the documentation, compiled by the tests.
 #[cfg(doctest)]
-#[doc = include_str!("../README.md")]
-struct Readme;
+mod documentation {
+    #[doc = include_str!("../README.md")]
+    struct Readme;
+    #[doc = include_str!("../docs/index.md")]
+    struct Index;
+    #[doc = include_str!("../docs/installation.md")]
+    struct Installation;
+    #[doc = include_str!("../docs/models.md")]
+    struct Models;
+    #[doc = include_str!("../docs/queries.md")]
+    struct Queries;
+    #[doc = include_str!("../docs/links.md")]
+    struct Links;
+    #[doc = include_str!("../docs/seo.md")]
+    struct Seo;
+    #[doc = include_str!("../docs/files.md")]
+    struct Files;
+}
