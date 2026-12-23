@@ -4,8 +4,11 @@
 
 mod cache;
 mod dcore;
+mod elastic;
+mod element;
 mod entity;
 mod error;
+mod link;
 pub mod models;
 mod preview;
 mod records;
@@ -14,8 +17,11 @@ mod scoped_query;
 
 pub use cache::{Cache, CacheError, MemoryCache};
 pub use dcore::{DEFAULT_CACHE_PREFIX, Dcore, DcoreConfiguration, DcoreScope};
+pub use elastic::{Elastic, ElasticRecord, ElasticSchema, ElasticSchemas};
+pub use element::{Element, ElementKind, ElementRoute, NotARoute};
 pub use entity::{DcoreEntity, set_table_prefix};
 pub use error::DcoreError;
+pub use link::Link;
 pub use preview::{Preview, PreviewData};
 pub use records::{Records, RecordsKind};
 pub use scoped_query::ScopedQuery;

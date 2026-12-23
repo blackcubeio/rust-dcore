@@ -1,13 +1,16 @@
 use std::collections::HashMap;
 use std::sync::Arc;
+use std::time::Duration;
 
 use chrono::NaiveDateTime;
 use sea_orm::{DatabaseConnection, EntityTrait, QuerySelect};
-use tokio::sync::Mutex;
+use tokio::sync::{Mutex, OnceCell};
 
 use crate::cache::Cache;
+use crate::elastic::ElasticSchemas;
 use crate::entity::DcoreEntity;
 use crate::error::DcoreError;
+use crate::models::{elastic_schema, host, parameter};
 use crate::preview::{Preview, PreviewData};
 use crate::records::{Records, RecordsKind};
 
@@ -64,16 +67,29 @@ impl Dcore {
                 dcore: self.clone(),
                 preview: Preview::new(preview),
                 table_updates: Mutex::default(),
+                elastic_schemas: OnceCell::new(),
+                hosts: OnceCell::new(),
+                parameters: OnceCell::new(),
+                urls: Mutex::default(),
             }),
         }
     }
 }
+
+/// How long the schemas of the free properties are kept.
+const ELASTIC_SCHEMAS_TTL: Duration = Duration::from_secs(3600);
 
 struct ScopeContent {
     dcore: Dcore,
     preview: Preview,
     /// The latest `dateUpdate` of the tables, read once.
     table_updates: Mutex<HashMap<&'static str, Option<NaiveDateTime>>>,
+    elastic_schemas: OnceCell<Arc<ElasticSchemas>>,
+    hosts: OnceCell<Vec<host::Model>>,
+    /// The values of the parameters, by domain and name.
+    parameters: OnceCell<HashMap<(String, String), Option<String>>>,
+    /// The URLs a visitor is given for the routes already asked.
+    urls: Mutex<HashMap<String, Option<String>>>,
 }
 
 /// The CMS as one request sees it. A clone is the same scope.
@@ -103,6 +119,75 @@ impl DcoreScope {
     /// What the administration reads: every row, never from the cache.
     pub fn models(&self) -> Records {
         Records::new(self.clone(), RecordsKind::Models)
+    }
+
+    /// The schemas of the free properties, read once.
+    pub async fn elastic_schemas(&self) -> Result<Arc<ElasticSchemas>, DcoreError> {
+        let schemas = self
+            .content
+            .elastic_schemas
+            .get_or_try_init(async || {
+                let schemas = self
+                    .models()
+                    .query::<elastic_schema::Entity>()
+                    .cache(Some(ELASTIC_SCHEMAS_TTL));
+
+                Ok::<_, DcoreError>(Arc::new(ElasticSchemas::new(schemas.all().await?)))
+            })
+            .await?;
+
+        Ok(Arc::clone(schemas))
+    }
+
+    /// The active host of a name, else the one that answers for every other name (the host `1`).
+    pub async fn host(&self, hostname: &str) -> Result<Option<&host::Model>, DcoreError> {
+        let hosts = self.hosts().await?;
+        let active = || hosts.iter().filter(|host| host.active);
+
+        Ok(active()
+            .find(|host| host.name == hostname)
+            .or_else(|| active().find(|host| host.id == 1)))
+    }
+
+    /// A parameter of the site. Given a language, the one of the language first: `SUMMARY.FR`, then `SUMMARY`.
+    pub async fn parameter(
+        &self,
+        domain: &str,
+        name: &str,
+        language_id: Option<&str>,
+    ) -> Result<Option<String>, DcoreError> {
+        let parameters = self
+            .content
+            .parameters
+            .get_or_try_init(async || {
+                let parameters = self.models().query::<parameter::Entity>().all().await?;
+                let parameters = parameters
+                    .into_iter()
+                    .map(|parameter| ((parameter.domain, parameter.name), parameter.value));
+
+                Ok::<_, DcoreError>(parameters.collect())
+            })
+            .await?;
+        let read = |name: String| parameters.get(&(domain.to_owned(), name)).cloned().flatten();
+
+        Ok(language_id
+            .and_then(|language_id| read(format!("{name}.{}", language_id.to_ascii_uppercase())))
+            .or_else(|| read(name.to_owned())))
+    }
+
+    /// Every host, read once.
+    pub(crate) async fn hosts(&self) -> Result<&[host::Model], DcoreError> {
+        let hosts = self
+            .content
+            .hosts
+            .get_or_try_init(async || self.models().query::<host::Entity>().all().await)
+            .await?;
+
+        Ok(hosts)
+    }
+
+    pub(crate) fn urls(&self) -> &Mutex<HashMap<String, Option<String>>> {
+        &self.content.urls
     }
 
     /// Reads the latest updates of the tables again: to call after a write, before what it changed is read.
