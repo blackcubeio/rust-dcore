@@ -22,6 +22,8 @@ mod scoped_query;
 mod search;
 mod seo;
 
+/// The trees of the contents, of the tags and of the menus.
+pub use blackcube_hazeltree as hazeltree;
 pub use cache::{Cache, CacheError, MemoryCache};
 pub use dcore::{DEFAULT_CACHE_PREFIX, Dcore, DcoreConfiguration, DcoreScope};
 pub use elastic::{Elastic, ElasticRecord, ElasticSchema, ElasticSchemas};
@@ -36,3 +38,8 @@ pub use preview::{Preview, PreviewData};
 pub use records::{Records, RecordsKind};
 pub use scoped_query::ScopedQuery;
 pub use seo::{Alternate, Site, Xeo};
+
+/// The examples of the README, compiled by the tests.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct Readme;

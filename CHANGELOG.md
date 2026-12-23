@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [Unreleased]
+
+The port of `blackcube/dcore` 2.0.0.
+
+- The 25 tables of the CMS and their relations, on sea-orm and `blackcube-hazeltree`; the free properties of a record,
+  by its schema.
+- What a visitor sees (`entities()`) and what the administration reads (`models()`): the scopes `active`, `language`,
+  `at_date`, `available`, `publishable`, the preview, and the cache of the results by table (`Cache`, `MemoryCache`).
+- Links, routes of the elements, hosts, parameters by language, search by relevance.
+- Writing: the blocs and the authors in their order, the tags, the translations, the deletion of an element with what
+  belongs to it.
+- SEO: the metadata of a page, JSON-LD, `robots.txt`, `sitemap.xml`, the markdown of a page, `llms.txt` and
+  `llms-full.txt`, byte for byte the ones of the PHP.
+- Not ported: the migrations and the upgrades of the database, the add-ons, the import and the export.
