@@ -1,0 +1,37 @@
+[package]
+name = "blackcube-dcore"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.94"
+description = "Blackcube dcore: the data layer of the Blackcube CMS on sea-orm — the models, what a visitor may see of them, their cache, the links and routes of the elements, the SEO. Port of blackcube/dcore."
+authors = ["Philippe Gaultier <philippe@blackcube.io>"]
+license = "BSD-3-Clause"
+homepage = "https://github.com/blackcubeio/rust-dcore"
+repository = "https://github.com/blackcubeio/rust-dcore"
+readme = "README.md"
+keywords = ["cms", "sea-orm", "content", "seo", "blackcube"]
+categories = ["database", "web-programming"]
+include = ["src/**", "tests/*.rs", "tests/support/**", "docs/**", "llm-doc/**", "README.md", "CHANGELOG.md", "LICENSE.md"]
+
+[dependencies]
+async-trait = "0.1"
+blackcube-hazeltree = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+moka = { version = "0.12", features = ["future"] }
+rust_decimal = { version = "1", features = ["serde-with-str", "serde"] }
+sea-orm = { version = "2.0.4", default-features = false, features = ["macros", "with-chrono", "with-rust_decimal"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha1 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["sync"] }
+tracing = "0.1"
+
+[dev-dependencies]
+blackcube-php-compat = "1.0"
+dotenvy = "0.15"
+sea-orm = { version = "2.0.4", features = ["sqlx-mysql", "runtime-tokio-rustls"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[lints.clippy]
+bool_comparison = "allow"
