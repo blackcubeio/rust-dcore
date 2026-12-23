@@ -17,7 +17,10 @@ include = ["src/**", "tests/*.rs", "tests/support/**", "docs/**", "llm-doc/**", 
 async-trait = "0.1"
 blackcube-hazeltree = "1.0"
 chrono = { version = "0.4", features = ["serde"] }
+entities = "1"
 moka = { version = "0.12", features = ["future"] }
+regex = "1"
+roxmltree = "0.21"
 rust_decimal = { version = "1", features = ["serde-with-str", "serde"] }
 sea-orm = { version = "2.0.4", default-features = false, features = ["macros", "with-chrono", "with-rust_decimal"] }
 serde = { version = "1", features = ["derive"] }

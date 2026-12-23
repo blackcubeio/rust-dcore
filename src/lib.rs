@@ -3,17 +3,21 @@
 //! and migrates, and gives for the same database what the PHP gives.
 
 mod cache;
+pub mod content_helper;
 mod dcore;
 mod elastic;
 mod element;
 mod entity;
 mod error;
+mod files;
 mod link;
 pub mod models;
+mod php;
 mod preview;
 mod records;
 mod relations;
 mod scoped_query;
+mod seo;
 
 pub use cache::{Cache, CacheError, MemoryCache};
 pub use dcore::{DEFAULT_CACHE_PREFIX, Dcore, DcoreConfiguration, DcoreScope};
@@ -21,7 +25,9 @@ pub use elastic::{Elastic, ElasticRecord, ElasticSchema, ElasticSchemas};
 pub use element::{Element, ElementKind, ElementRoute, NotARoute};
 pub use entity::{DcoreEntity, set_table_prefix};
 pub use error::DcoreError;
+pub use files::{FileUrlError, FileUrls};
 pub use link::Link;
 pub use preview::{Preview, PreviewData};
 pub use records::{Records, RecordsKind};
 pub use scoped_query::ScopedQuery;
+pub use seo::{Alternate, Site, Xeo};

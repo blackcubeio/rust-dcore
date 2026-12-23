@@ -148,11 +148,15 @@ impl Elastic {
             .filter(|value| value.is_null() == false)
     }
 
-    /// The value of a property as a text: a number is written in digits, what is neither a text nor a number is not one.
+    /// The value of a property as a text, a number and a boolean as PHP writes them: `2.0` is `2`, `true` is `1`. A list
+    /// and an object are not a text.
     pub fn text(&self, name: &str) -> Option<String> {
-        match self.get(name) {
-            Some(Value::String(text)) => Some(text.clone()),
-            Some(Value::Number(number)) => Some(number.to_string()),
+        match self.get(name)? {
+            Value::String(text) => Some(text.clone()),
+            Value::Number(number) if number.is_f64() => number.as_f64().map(|number| number.to_string()),
+            Value::Number(number) => Some(number.to_string()),
+            Value::Bool(true) => Some("1".to_owned()),
+            Value::Bool(false) => Some(String::new()),
             _ => None,
         }
     }

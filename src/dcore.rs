@@ -10,6 +10,7 @@ use crate::cache::Cache;
 use crate::elastic::ElasticSchemas;
 use crate::entity::DcoreEntity;
 use crate::error::DcoreError;
+use crate::files::FileUrls;
 use crate::models::{elastic_schema, host, parameter};
 use crate::preview::{Preview, PreviewData};
 use crate::records::{Records, RecordsKind};
@@ -23,6 +24,8 @@ pub struct DcoreConfiguration {
     /// Where the results a visitor reads are kept, `None` to read them each time.
     pub cache: Option<Arc<dyn Cache>>,
     pub cache_prefix: String,
+    /// What gives the URLs of the stored files, `None` when the site shows none.
+    pub file_urls: Option<Arc<dyn FileUrls>>,
 }
 
 impl DcoreConfiguration {
@@ -31,7 +34,14 @@ impl DcoreConfiguration {
             database,
             cache: None,
             cache_prefix: DEFAULT_CACHE_PREFIX.to_owned(),
+            file_urls: None,
         }
+    }
+
+    pub fn with_file_urls(mut self, file_urls: Arc<dyn FileUrls>) -> Self {
+        self.file_urls = Some(file_urls);
+
+        self
     }
 
     pub fn with_cache(mut self, cache: Arc<dyn Cache>) -> Self {
@@ -173,6 +183,16 @@ impl DcoreScope {
         Ok(language_id
             .and_then(|language_id| read(format!("{name}.{}", language_id.to_ascii_uppercase())))
             .or_else(|| read(name.to_owned())))
+    }
+
+    /// The public URL of a stored file, `None` without the file.
+    ///
+    /// * `width` — the width an image is scaled to
+    pub async fn file_url(&self, path: &str, width: Option<u32>) -> Result<Option<String>, DcoreError> {
+        match &self.content.dcore.configuration.file_urls {
+            Some(file_urls) => file_urls.url(path, width).await.map_err(DcoreError::File),
+            None => Ok(None),
+        }
     }
 
     /// Every host, read once.
