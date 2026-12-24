@@ -105,10 +105,7 @@ The application gives the time zone of its editors to the session, from its envi
 use sea_orm::{ConnectOptions, Database, DatabaseConnection, DbErr};
 
 async fn connect(url: &str) -> Result<DatabaseConnection, DbErr> {
-    let timezone = std::env::var("APP_TIMEZONE")
-        .ok()
-        .filter(|timezone| !timezone.is_empty())
-        .unwrap_or_else(|| "+00:00".to_owned());
+    let timezone = std::env::var("APP_TIMEZONE").ok().filter(|timezone| !timezone.is_empty());
     let mut options = ConnectOptions::new(url);
 
     options.map_sqlx_mysql_opts(move |options| options.timezone(timezone.clone()));
@@ -117,7 +114,7 @@ async fn connect(url: &str) -> Result<DatabaseConnection, DbErr> {
 }
 ```
 
-Without the variable, the dates are compared in UTC.
+Without the variable, `None` leaves the time zone of the server, as the PHP and the Node do. sqlx alone would set UTC.
 
 - The server must know the name: `SELECT CONVERT_TZ('2027-01-01 00:00:00', 'UTC', 'Europe/Paris')` must not give `NULL`.
   An unknown name is an error of the connection.
