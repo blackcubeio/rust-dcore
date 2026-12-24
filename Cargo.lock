@@ -361,9 +361,9 @@ dependencies = [
 
 [[package]]
 name = "blackcube-fileprovider"
-version = "1.1.0"
+version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d051c2405bc43e9136ec96c05ebe9a3f17a1266607d674bce5f38a9d928906d7"
+checksum = "fa6ee6be0285438394757a2db463ff540629ad80da9ee10e22c2739efaeb4044"
 dependencies = [
  "blackcube-php-compat",
  "image",

@@ -33,7 +33,7 @@ fn build(database: DatabaseConnection) -> Result<Dcore, DcoreError> {
 ```
 
 `blackcube_dcore::fileprovider` is the crate itself. Its image driver is a feature of its own, left to the application:
-with `blackcube-fileprovider = "1.1"` among its dependencies an image is rendered, without it an image comes out as it
+with `blackcube-fileprovider = "1.2"` among its dependencies an image is rendered, without it an image comes out as it
 was stored.
 
 ## The URL of a stored file

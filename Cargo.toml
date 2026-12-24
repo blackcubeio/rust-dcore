@@ -15,7 +15,7 @@ include = ["src/**", "tests/*.rs", "tests/support/**", "docs/**", "llm-doc/**", 
 
 [dependencies]
 async-trait = "0.1"
-blackcube-fileprovider = { version = "1.1", default-features = false }
+blackcube-fileprovider = { version = "1.2", default-features = false }
 blackcube-hazeltree = "1.0"
 chrono = { version = "0.4", features = ["serde"] }
 entities = "1"
@@ -33,7 +33,7 @@ tracing = "0.1"
 
 [dev-dependencies]
 base64 = "0.22"
-blackcube-fileprovider = "1.1"
+blackcube-fileprovider = "1.2"
 blackcube-php-compat = "1.0"
 dotenvy = "0.15"
 sea-orm = { version = "2.0.4", features = ["sqlx-mysql", "runtime-tokio-rustls"] }
