@@ -28,7 +28,7 @@ Preview (`dcore.scope(Some(&PreviewData))`): on for any `active` but `false`, `n
 
 Other methods: `filter(condition)`, `order_by(expression, Order)` (the first call removes the order of the tree), `limit`, `offset`, `none()` (reads nothing), `modify(|select| …)`, `into_select()` (the `Select` of sea-orm; the cache is lost). Reading: `all()`, `one()`, `count()`, `exists()`.
 
-`NOW()` is the clock of the session: UTC with sqlx by default (`integration.md`).
+`NOW()` is the clock of the session: the application must set its time zone, sqlx opens it in UTC (`integration.md`).
 
 Pagination: `query.clone().count()`, then `limit()` / `offset()`; or `into_select().paginate(…)` of sea-orm. `ActiveQueryPaginator` of PHP is not ported.
 

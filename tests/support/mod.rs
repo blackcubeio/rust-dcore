@@ -31,11 +31,19 @@ pub fn fixture<T: DeserializeOwned>(name: &str) -> T {
 }
 
 pub async fn connect() -> DatabaseConnection {
+    connect_in("+00:00").await
+}
+
+/// The test database, `NOW()` read in a time zone.
+pub async fn connect_in(timezone: &'static str) -> DatabaseConnection {
     dotenvy::dotenv().ok();
     let url = std::env::var("DB_URL").expect("DB_URL in .env");
     let mut options = ConnectOptions::new(url);
 
-    options.max_connections(2).sqlx_logging(false);
+    options
+        .max_connections(2)
+        .sqlx_logging(false)
+        .map_sqlx_mysql_opts(move |options| options.timezone(timezone.to_owned()));
 
     Database::connect(options).await.expect("the test database")
 }

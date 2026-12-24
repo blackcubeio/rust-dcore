@@ -4,13 +4,13 @@
 mod support;
 
 use blackcube_dcore::models::{content, tag};
-use blackcube_dcore::{DcoreEntity, DcoreScope, PreviewData, ScopedQuery};
+use blackcube_dcore::{Dcore, DcoreConfiguration, DcoreEntity, DcoreScope, PreviewData, ScopedQuery};
 use chrono::NaiveDateTime;
 use sea_orm::entity::prelude::*;
 use sea_orm::{DatabaseConnection, Order};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use support::{TABLE_PREFIX, dcore, execute, fixture, insert_rows, measured_rows, node};
+use support::{TABLE_PREFIX, connect_in, dcore, execute, fixture, insert_rows, measured_rows, node};
 
 const DATE: &str = "2026-02-01 08:00:00";
 
@@ -199,6 +199,38 @@ async fn the_scopes_give_the_rows_of_the_php() {
 
     assert_eq!(different, Vec::<String>::new());
     assert_eq!(compared, 3 * 36);
+}
+
+/// A day typed by an editor opens at the hour of the session: the one the application gives to the connection.
+#[tokio::test]
+async fn a_window_opens_at_the_time_of_the_session() {
+    let (dcore, _guard) = dcore().await;
+
+    write_rows(dcore.database()).await;
+    execute(
+        dcore.database(),
+        &format!(
+            "DELETE FROM `{TABLE_PREFIX}scopeDated`;
+             INSERT INTO `{TABLE_PREFIX}scopeDated` (`id`, `name`, `active`, `dateStart`)
+             VALUES (1, 'in an hour, in UTC', 1, UTC_TIMESTAMP() + INTERVAL 1 HOUR)"
+        ),
+    )
+    .await;
+
+    // Tokyo is nine hours ahead of UTC all year, New York four or five behind
+    for (timezone, expected) in [("+00:00", 0), ("Asia/Tokyo", 1), ("America/New_York", 0)] {
+        let dcore = Dcore::new(DcoreConfiguration::new(connect_in(timezone).await));
+        let count = dcore
+            .scope(None)
+            .models()
+            .query::<dated::Entity>()
+            .available(true)
+            .count()
+            .await
+            .expect("a count");
+
+        assert_eq!(count, expected, "{timezone}");
+    }
 }
 
 async fn compare_all(cases: &mut Compared) {
