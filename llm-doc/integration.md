@@ -32,7 +32,7 @@ sea-orm = { version = "2.0", features = ["sqlx-mysql", "runtime-tokio-rustls"] }
 
 ## Time zone
 
-`dateStart` / `dateEnd` are days typed by an editor (`00:00:01`, `23:59:59`), stored without a zone and compared with `NOW()`, the clock of the session. sqlx sends `time_zone=+00:00` to each MySQL session by default, which is the wrong clock for them. The application sets the zone of its editors from its environment, `APP_TIMEZONE=Europe/Paris`: `options.map_sqlx_mysql_opts(move |options| options.timezone(timezone.clone()))` on the `ConnectOptions` of sea-orm, `timezone: Option<String>`; `None` follows the server, as PHP without the variable. The crate reads no environment variable itself. The zone must be a name the server knows, else the connection fails.
+`dateStart` / `dateEnd` are days typed by an editor (`00:00:01`, `23:59:59`), stored without a zone and compared with `NOW()`, the clock of the session. sqlx sends `time_zone=+00:00` to each MySQL session by default, which is the wrong clock for them. The application sets the zone of its editors from its environment, `APP_TIMEZONE=Europe/Paris`: `options.map_sqlx_mysql_opts(move |options| options.timezone(timezone.clone()))` on the `ConnectOptions` of sea-orm, with `+00:00` when the variable is absent or empty: UTC is the default of the Blackcube applications, in PHP and Node too. The crate reads no environment variable itself. The zone must be a name the server knows, else the connection fails.
 
 Only `NOW()` depends on it: the columns are `DATETIME`, read as `NaiveDateTime`, never converted. `dateCreate` / `dateUpdate` are written in UTC by `now()` (`src/entity.rs`), as in PHP: do not compare them with `NOW()`.
 
