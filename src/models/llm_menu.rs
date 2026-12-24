@@ -5,7 +5,7 @@ use chrono::NaiveDateTime;
 use sea_orm::entity::prelude::*;
 use serde::{Deserialize, Serialize};
 
-use crate::entity::{DcoreEntity, dcore_table};
+use crate::entity::{DcoreEntity, dcore_table, with_dates};
 
 dcore_table!("llmMenus");
 
@@ -32,13 +32,15 @@ pub struct Model {
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
 pub enum Relation {}
 
+with_dates!();
+
 #[async_trait::async_trait]
 impl ActiveModelBehavior for ActiveModel {
     async fn before_save<C>(self, db: &C, insert: bool) -> Result<Self, DbErr>
     where
         C: ConnectionTrait,
     {
-        self.before_hazeltree_save(db, insert).await
+        dated(self, insert).before_hazeltree_save(db, insert).await
     }
 }
 

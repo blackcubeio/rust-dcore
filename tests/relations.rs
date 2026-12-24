@@ -84,280 +84,263 @@ async fn compare_all(database: &DatabaseConnection, measured: &Value, records: &
         records: records.clone(),
     };
 
-    compare::<author::Entity>(&mut report, &database, &measured, "Author", |records| records.query()).await;
-    compare::<bloc::Entity>(&mut report, &database, &measured, "Bloc", |records| records.query()).await;
-    compare::<content::Entity>(&mut report, &database, &measured, "Content", |records| records.query()).await;
-    compare::<content_author::Entity>(&mut report, &database, &measured, "ContentAuthor", |records| {
+    compare::<author::Entity>(&mut report, &database, measured, "Author", |records| records.query()).await;
+    compare::<bloc::Entity>(&mut report, &database, measured, "Bloc", |records| records.query()).await;
+    compare::<content::Entity>(&mut report, &database, measured, "Content", |records| records.query()).await;
+    compare::<content_author::Entity>(&mut report, &database, measured, "ContentAuthor", |records| {
         records.query()
     })
     .await;
-    compare::<content_bloc::Entity>(&mut report, &database, &measured, "ContentBloc", |records| {
+    compare::<content_bloc::Entity>(&mut report, &database, measured, "ContentBloc", |records| {
         records.query()
     })
     .await;
-    compare::<content_tag::Entity>(&mut report, &database, &measured, "ContentTag", |records| {
+    compare::<content_tag::Entity>(&mut report, &database, measured, "ContentTag", |records| {
         records.query()
     })
     .await;
     compare::<content_translation_group::Entity>(
         &mut report,
         &database,
-        &measured,
+        measured,
         "ContentTranslationGroup",
         |records| records.query(),
     )
     .await;
-    compare::<elastic_schema::Entity>(&mut report, &database, &measured, "ElasticSchema", |records| {
+    compare::<elastic_schema::Entity>(&mut report, &database, measured, "ElasticSchema", |records| {
         records.query()
     })
     .await;
-    compare::<global_xeo::Entity>(&mut report, &database, &measured, "GlobalXeo", |records| {
+    compare::<global_xeo::Entity>(&mut report, &database, measured, "GlobalXeo", |records| records.query()).await;
+    compare::<host::Entity>(&mut report, &database, measured, "Host", |records| records.query()).await;
+    compare::<language::Entity>(&mut report, &database, measured, "Language", |records| records.query()).await;
+    compare::<llm_menu::Entity>(&mut report, &database, measured, "LlmMenu", |records| records.query()).await;
+    compare::<menu::Entity>(&mut report, &database, measured, "Menu", |records| records.query()).await;
+    compare::<parameter::Entity>(&mut report, &database, measured, "Parameter", |records| records.query()).await;
+    compare::<schema_schema::Entity>(&mut report, &database, measured, "SchemaSchema", |records| {
         records.query()
     })
     .await;
-    compare::<host::Entity>(&mut report, &database, &measured, "Host", |records| records.query()).await;
-    compare::<language::Entity>(&mut report, &database, &measured, "Language", |records| records.query()).await;
-    compare::<llm_menu::Entity>(&mut report, &database, &measured, "LlmMenu", |records| records.query()).await;
-    compare::<menu::Entity>(&mut report, &database, &measured, "Menu", |records| records.query()).await;
-    compare::<parameter::Entity>(&mut report, &database, &measured, "Parameter", |records| {
+    compare::<sitemap::Entity>(&mut report, &database, measured, "Sitemap", |records| records.query()).await;
+    compare::<slug::Entity>(&mut report, &database, measured, "Slug", |records| records.query()).await;
+    compare::<tag::Entity>(&mut report, &database, measured, "Tag", |records| records.query()).await;
+    compare::<tag_author::Entity>(&mut report, &database, measured, "TagAuthor", |records| records.query()).await;
+    compare::<tag_bloc::Entity>(&mut report, &database, measured, "TagBloc", |records| records.query()).await;
+    compare::<tag_translation_group::Entity>(&mut report, &database, measured, "TagTranslationGroup", |records| {
         records.query()
     })
     .await;
-    compare::<schema_schema::Entity>(&mut report, &database, &measured, "SchemaSchema", |records| {
+    compare::<r#type::Entity>(&mut report, &database, measured, "Type", |records| records.query()).await;
+    compare::<type_elastic_schema::Entity>(&mut report, &database, measured, "TypeElasticSchema", |records| {
         records.query()
     })
     .await;
-    compare::<sitemap::Entity>(&mut report, &database, &measured, "Sitemap", |records| records.query()).await;
-    compare::<slug::Entity>(&mut report, &database, &measured, "Slug", |records| records.query()).await;
-    compare::<tag::Entity>(&mut report, &database, &measured, "Tag", |records| records.query()).await;
-    compare::<tag_author::Entity>(&mut report, &database, &measured, "TagAuthor", |records| {
-        records.query()
-    })
-    .await;
-    compare::<tag_bloc::Entity>(&mut report, &database, &measured, "TagBloc", |records| records.query()).await;
-    compare::<tag_translation_group::Entity>(&mut report, &database, &measured, "TagTranslationGroup", |records| {
-        records.query()
-    })
-    .await;
-    compare::<r#type::Entity>(&mut report, &database, &measured, "Type", |records| records.query()).await;
-    compare::<type_elastic_schema::Entity>(&mut report, &database, &measured, "TypeElasticSchema", |records| {
-        records.query()
-    })
-    .await;
-    compare::<xeo::Entity>(&mut report, &database, &measured, "Xeo", |records| records.query()).await;
-    compare::<xeo_bloc::Entity>(&mut report, &database, &measured, "XeoBloc", |records| records.query()).await;
+    compare::<xeo::Entity>(&mut report, &database, measured, "Xeo", |records| records.query()).await;
+    compare::<xeo_bloc::Entity>(&mut report, &database, measured, "XeoBloc", |records| records.query()).await;
 
     let owner = owner_of::<content::Entity>(&database, "id = 12").await;
-    compare::<slug::Entity>(&mut report, &database, &measured, "Content.slug", |records| {
+    compare::<slug::Entity>(&mut report, &database, measured, "Content.slug", |records| {
         owner.slug(records)
     })
     .await;
-    compare::<r#type::Entity>(&mut report, &database, &measured, "Content.type", |records| {
+    compare::<r#type::Entity>(&mut report, &database, measured, "Content.type", |records| {
         owner.r#type(records)
     })
     .await;
-    compare::<language::Entity>(&mut report, &database, &measured, "Content.language", |records| {
+    compare::<language::Entity>(&mut report, &database, measured, "Content.language", |records| {
         owner.language(records)
     })
     .await;
-    compare::<content_bloc::Entity>(&mut report, &database, &measured, "Content.contentBlocs", |records| {
+    compare::<content_bloc::Entity>(&mut report, &database, measured, "Content.contentBlocs", |records| {
         owner.content_blocs(records)
     })
     .await;
-    compare::<bloc::Entity>(&mut report, &database, &measured, "Content.blocs", |records| {
+    compare::<bloc::Entity>(&mut report, &database, measured, "Content.blocs", |records| {
         owner.blocs(records)
     })
     .await;
-    compare::<content_tag::Entity>(&mut report, &database, &measured, "Content.contentTags", |records| {
+    compare::<content_tag::Entity>(&mut report, &database, measured, "Content.contentTags", |records| {
         owner.content_tags(records)
     })
     .await;
-    compare::<tag::Entity>(&mut report, &database, &measured, "Content.tags", |records| {
+    compare::<tag::Entity>(&mut report, &database, measured, "Content.tags", |records| {
         owner.tags(records)
     })
     .await;
     compare::<content_translation_group::Entity>(
         &mut report,
         &database,
-        &measured,
+        measured,
         "Content.contentTranslationGroup",
         |records| owner.translation_group(records),
     )
     .await;
-    compare::<content::Entity>(&mut report, &database, &measured, "Content.translations", |records| {
+    compare::<content::Entity>(&mut report, &database, measured, "Content.translations", |records| {
         owner.translations(records)
     })
     .await;
-    compare::<content_author::Entity>(&mut report, &database, &measured, "Content.contentAuthors", |records| {
+    compare::<content_author::Entity>(&mut report, &database, measured, "Content.contentAuthors", |records| {
         owner.content_authors(records)
     })
     .await;
-    compare::<author::Entity>(&mut report, &database, &measured, "Content.authors", |records| {
+    compare::<author::Entity>(&mut report, &database, measured, "Content.authors", |records| {
         owner.authors(records)
     })
     .await;
 
     let owner = owner_of::<content_bloc::Entity>(&database, "contentId = 12 AND blocId = 6").await;
-    compare::<content::Entity>(&mut report, &database, &measured, "ContentBloc.content", |records| {
+    compare::<content::Entity>(&mut report, &database, measured, "ContentBloc.content", |records| {
         owner.content(records)
     })
     .await;
-    compare::<bloc::Entity>(&mut report, &database, &measured, "ContentBloc.bloc", |records| {
+    compare::<bloc::Entity>(&mut report, &database, measured, "ContentBloc.bloc", |records| {
         owner.bloc(records)
     })
     .await;
 
     let owner = owner_of::<content_tag::Entity>(&database, "contentId = 12 AND tagId = 13").await;
-    compare::<content::Entity>(&mut report, &database, &measured, "ContentTag.content", |records| {
+    compare::<content::Entity>(&mut report, &database, measured, "ContentTag.content", |records| {
         owner.content(records)
     })
     .await;
-    compare::<tag::Entity>(&mut report, &database, &measured, "ContentTag.tag", |records| {
+    compare::<tag::Entity>(&mut report, &database, measured, "ContentTag.tag", |records| {
         owner.tag(records)
     })
     .await;
 
     let owner = owner_of::<content_author::Entity>(&database, "contentId = 12 AND authorId = 9").await;
-    compare::<content::Entity>(&mut report, &database, &measured, "ContentAuthor.content", |records| {
+    compare::<content::Entity>(&mut report, &database, measured, "ContentAuthor.content", |records| {
         owner.content(records)
     })
     .await;
-    compare::<author::Entity>(&mut report, &database, &measured, "ContentAuthor.author", |records| {
+    compare::<author::Entity>(&mut report, &database, measured, "ContentAuthor.author", |records| {
         owner.author(records)
     })
     .await;
 
     let owner = owner_of::<tag::Entity>(&database, "id = 13").await;
-    compare::<slug::Entity>(&mut report, &database, &measured, "Tag.slug", |records| {
+    compare::<slug::Entity>(&mut report, &database, measured, "Tag.slug", |records| {
         owner.slug(records)
     })
     .await;
-    compare::<language::Entity>(&mut report, &database, &measured, "Tag.language", |records| {
+    compare::<language::Entity>(&mut report, &database, measured, "Tag.language", |records| {
         owner.language(records)
     })
     .await;
-    compare::<r#type::Entity>(&mut report, &database, &measured, "Tag.type", |records| {
+    compare::<r#type::Entity>(&mut report, &database, measured, "Tag.type", |records| {
         owner.r#type(records)
     })
     .await;
-    compare::<tag_bloc::Entity>(&mut report, &database, &measured, "Tag.tagBlocs", |records| {
+    compare::<tag_bloc::Entity>(&mut report, &database, measured, "Tag.tagBlocs", |records| {
         owner.tag_blocs(records)
     })
     .await;
-    compare::<bloc::Entity>(&mut report, &database, &measured, "Tag.blocs", |records| {
+    compare::<bloc::Entity>(&mut report, &database, measured, "Tag.blocs", |records| {
         owner.blocs(records)
     })
     .await;
-    compare::<content_tag::Entity>(&mut report, &database, &measured, "Tag.contentTags", |records| {
+    compare::<content_tag::Entity>(&mut report, &database, measured, "Tag.contentTags", |records| {
         owner.content_tags(records)
     })
     .await;
-    compare::<content::Entity>(&mut report, &database, &measured, "Tag.contents", |records| {
+    compare::<content::Entity>(&mut report, &database, measured, "Tag.contents", |records| {
         owner.contents(records)
     })
     .await;
-    compare::<tag_author::Entity>(&mut report, &database, &measured, "Tag.tagAuthors", |records| {
+    compare::<tag_author::Entity>(&mut report, &database, measured, "Tag.tagAuthors", |records| {
         owner.tag_authors(records)
     })
     .await;
-    compare::<author::Entity>(&mut report, &database, &measured, "Tag.authors", |records| {
+    compare::<author::Entity>(&mut report, &database, measured, "Tag.authors", |records| {
         owner.authors(records)
     })
     .await;
-    compare::<tag_translation_group::Entity>(
-        &mut report,
-        &database,
-        &measured,
-        "Tag.tagTranslationGroup",
-        |records| owner.translation_group(records),
-    )
+    compare::<tag_translation_group::Entity>(&mut report, &database, measured, "Tag.tagTranslationGroup", |records| {
+        owner.translation_group(records)
+    })
     .await;
-    compare::<tag::Entity>(&mut report, &database, &measured, "Tag.translations", |records| {
+    compare::<tag::Entity>(&mut report, &database, measured, "Tag.translations", |records| {
         owner.translations(records)
     })
     .await;
 
     let owner = owner_of::<tag_bloc::Entity>(&database, "tagId = 13 AND blocId = 6").await;
-    compare::<tag::Entity>(&mut report, &database, &measured, "TagBloc.tag", |records| {
+    compare::<tag::Entity>(&mut report, &database, measured, "TagBloc.tag", |records| {
         owner.tag(records)
     })
     .await;
-    compare::<bloc::Entity>(&mut report, &database, &measured, "TagBloc.bloc", |records| {
+    compare::<bloc::Entity>(&mut report, &database, measured, "TagBloc.bloc", |records| {
         owner.bloc(records)
     })
     .await;
 
     let owner = owner_of::<tag_author::Entity>(&database, "tagId = 13 AND authorId = 9").await;
-    compare::<tag::Entity>(&mut report, &database, &measured, "TagAuthor.tag", |records| {
+    compare::<tag::Entity>(&mut report, &database, measured, "TagAuthor.tag", |records| {
         owner.tag(records)
     })
     .await;
-    compare::<author::Entity>(&mut report, &database, &measured, "TagAuthor.author", |records| {
+    compare::<author::Entity>(&mut report, &database, measured, "TagAuthor.author", |records| {
         owner.author(records)
     })
     .await;
 
     let owner = owner_of::<slug::Entity>(&database, "id = 5").await;
-    compare::<host::Entity>(&mut report, &database, &measured, "Slug.host", |records| {
+    compare::<host::Entity>(&mut report, &database, measured, "Slug.host", |records| {
         owner.host(records)
     })
     .await;
-    compare::<xeo::Entity>(&mut report, &database, &measured, "Slug.xeo", |records| {
+    compare::<xeo::Entity>(&mut report, &database, measured, "Slug.xeo", |records| {
         owner.xeo(records)
     })
     .await;
-    compare::<sitemap::Entity>(&mut report, &database, &measured, "Slug.sitemap", |records| {
+    compare::<sitemap::Entity>(&mut report, &database, measured, "Slug.sitemap", |records| {
         owner.sitemap(records)
     })
     .await;
-    compare::<content::Entity>(&mut report, &database, &measured, "Slug.content", |records| {
+    compare::<content::Entity>(&mut report, &database, measured, "Slug.content", |records| {
         owner.content(records)
     })
     .await;
-    compare::<tag::Entity>(&mut report, &database, &measured, "Slug.tag", |records| {
+    compare::<tag::Entity>(&mut report, &database, measured, "Slug.tag", |records| {
         owner.tag(records)
     })
     .await;
 
     let owner = owner_of::<sitemap::Entity>(&database, "id = 7").await;
-    compare::<slug::Entity>(&mut report, &database, &measured, "Sitemap.slug", |records| {
+    compare::<slug::Entity>(&mut report, &database, measured, "Sitemap.slug", |records| {
         owner.slug(records)
     })
     .await;
 
     let owner = owner_of::<xeo::Entity>(&database, "id = 8").await;
-    compare::<slug::Entity>(&mut report, &database, &measured, "Xeo.slug", |records| {
+    compare::<slug::Entity>(&mut report, &database, measured, "Xeo.slug", |records| {
         owner.slug(records)
     })
     .await;
-    compare::<xeo_bloc::Entity>(&mut report, &database, &measured, "Xeo.xeoBlocs", |records| {
+    compare::<xeo_bloc::Entity>(&mut report, &database, measured, "Xeo.xeoBlocs", |records| {
         owner.xeo_blocs(records)
     })
     .await;
-    compare::<bloc::Entity>(&mut report, &database, &measured, "Xeo.blocs", |records| {
+    compare::<bloc::Entity>(&mut report, &database, measured, "Xeo.blocs", |records| {
         owner.blocs(records)
     })
     .await;
 
     let owner = owner_of::<r#type::Entity>(&database, "id = 3").await;
-    compare::<type_elastic_schema::Entity>(
-        &mut report,
-        &database,
-        &measured,
-        "Type.typeElasticSchemas",
-        |records| owner.type_elastic_schemas(records),
-    )
+    compare::<type_elastic_schema::Entity>(&mut report, &database, measured, "Type.typeElasticSchemas", |records| {
+        owner.type_elastic_schemas(records)
+    })
     .await;
 
     let owner = owner_of::<type_elastic_schema::Entity>(&database, "typeId = 3 AND elasticSchemaId = 4").await;
-    compare::<r#type::Entity>(&mut report, &database, &measured, "TypeElasticSchema.type", |records| {
+    compare::<r#type::Entity>(&mut report, &database, measured, "TypeElasticSchema.type", |records| {
         owner.r#type(records)
     })
     .await;
     compare::<elastic_schema::Entity>(
         &mut report,
         &database,
-        &measured,
+        measured,
         "TypeElasticSchema.elasticSchema",
         |records| owner.elastic_schema(records),
     )
@@ -367,7 +350,7 @@ async fn compare_all(database: &DatabaseConnection, measured: &Value, records: &
     compare::<type_elastic_schema::Entity>(
         &mut report,
         &database,
-        &measured,
+        measured,
         "ElasticSchema.typeElasticSchemas",
         |records| owner.type_elastic_schemas(records),
     )
@@ -375,7 +358,7 @@ async fn compare_all(database: &DatabaseConnection, measured: &Value, records: &
     compare::<schema_schema::Entity>(
         &mut report,
         &database,
-        &measured,
+        measured,
         "ElasticSchema.schemasSchemas",
         |records| owner.regular_schema_schemas(records),
     )
@@ -383,7 +366,7 @@ async fn compare_all(database: &DatabaseConnection, measured: &Value, records: &
     compare::<schema_schema::Entity>(
         &mut report,
         &database,
-        &measured,
+        measured,
         "ElasticSchema.xeoSchemasSchemas",
         |records| owner.xeo_schema_schemas(records),
     )
@@ -393,7 +376,7 @@ async fn compare_all(database: &DatabaseConnection, measured: &Value, records: &
     compare::<elastic_schema::Entity>(
         &mut report,
         &database,
-        &measured,
+        measured,
         "SchemaSchema.regularElasticSchema",
         |records| owner.regular_elastic_schema(records),
     )
@@ -401,100 +384,96 @@ async fn compare_all(database: &DatabaseConnection, measured: &Value, records: &
     compare::<elastic_schema::Entity>(
         &mut report,
         &database,
-        &measured,
+        measured,
         "SchemaSchema.xeoElasticSchema",
         |records| owner.xeo_elastic_schema(records),
     )
     .await;
 
     let owner = owner_of::<author::Entity>(&database, "id = 9").await;
-    compare::<content_author::Entity>(&mut report, &database, &measured, "Author.contentAuthors", |records| {
+    compare::<content_author::Entity>(&mut report, &database, measured, "Author.contentAuthors", |records| {
         owner.content_authors(records)
     })
     .await;
-    compare::<content::Entity>(&mut report, &database, &measured, "Author.contents", |records| {
+    compare::<content::Entity>(&mut report, &database, measured, "Author.contents", |records| {
         owner.contents(records)
     })
     .await;
-    compare::<tag_author::Entity>(&mut report, &database, &measured, "Author.tagAuthors", |records| {
+    compare::<tag_author::Entity>(&mut report, &database, measured, "Author.tagAuthors", |records| {
         owner.tag_authors(records)
     })
     .await;
-    compare::<tag::Entity>(&mut report, &database, &measured, "Author.tags", |records| {
+    compare::<tag::Entity>(&mut report, &database, measured, "Author.tags", |records| {
         owner.tags(records)
     })
     .await;
 
     let owner = owner_of::<xeo_bloc::Entity>(&database, "xeoId = 8 AND blocId = 6").await;
-    compare::<xeo::Entity>(&mut report, &database, &measured, "XeoBloc.xeo", |records| {
+    compare::<xeo::Entity>(&mut report, &database, measured, "XeoBloc.xeo", |records| {
         owner.xeo(records)
     })
     .await;
-    compare::<bloc::Entity>(&mut report, &database, &measured, "XeoBloc.bloc", |records| {
+    compare::<bloc::Entity>(&mut report, &database, measured, "XeoBloc.bloc", |records| {
         owner.bloc(records)
     })
     .await;
 
     let owner = owner_of::<bloc::Entity>(&database, "id = 6").await;
-    compare::<elastic_schema::Entity>(&mut report, &database, &measured, "Bloc.elasticSchema", |records| {
+    compare::<elastic_schema::Entity>(&mut report, &database, measured, "Bloc.elasticSchema", |records| {
         owner.elastic_schema(records)
     })
     .await;
-    compare::<content_bloc::Entity>(&mut report, &database, &measured, "Bloc.contentBlocs", |records| {
+    compare::<content_bloc::Entity>(&mut report, &database, measured, "Bloc.contentBlocs", |records| {
         owner.content_blocs(records)
     })
     .await;
-    compare::<content::Entity>(&mut report, &database, &measured, "Bloc.contents", |records| {
+    compare::<content::Entity>(&mut report, &database, measured, "Bloc.contents", |records| {
         owner.contents(records)
     })
     .await;
-    compare::<tag_bloc::Entity>(&mut report, &database, &measured, "Bloc.tagBlocs", |records| {
+    compare::<tag_bloc::Entity>(&mut report, &database, measured, "Bloc.tagBlocs", |records| {
         owner.tag_blocs(records)
     })
     .await;
-    compare::<tag::Entity>(&mut report, &database, &measured, "Bloc.tags", |records| {
+    compare::<tag::Entity>(&mut report, &database, measured, "Bloc.tags", |records| {
         owner.tags(records)
     })
     .await;
-    compare::<xeo_bloc::Entity>(&mut report, &database, &measured, "Bloc.xeoBlocs", |records| {
+    compare::<xeo_bloc::Entity>(&mut report, &database, measured, "Bloc.xeoBlocs", |records| {
         owner.xeo_blocs(records)
     })
     .await;
-    compare::<xeo::Entity>(&mut report, &database, &measured, "Bloc.xeos", |records| {
+    compare::<xeo::Entity>(&mut report, &database, measured, "Bloc.xeos", |records| {
         owner.xeos(records)
     })
     .await;
 
     let owner = owner_of::<global_xeo::Entity>(&database, "hostId = 2").await;
-    compare::<host::Entity>(&mut report, &database, &measured, "GlobalXeo.host", |records| {
+    compare::<host::Entity>(&mut report, &database, measured, "GlobalXeo.host", |records| {
         owner.host(records)
     })
     .await;
-    compare::<elastic_schema::Entity>(
-        &mut report,
-        &database,
-        &measured,
-        "GlobalXeo.elasticSchema",
-        |records| owner.elastic_schema(records),
-    )
+    compare::<elastic_schema::Entity>(&mut report, &database, measured, "GlobalXeo.elasticSchema", |records| {
+        owner.elastic_schema(records)
+    })
     .await;
 
     let owner = owner_of::<menu::Entity>(&database, "id = 10").await;
-    compare::<host::Entity>(&mut report, &database, &measured, "Menu.host", |records| {
+    compare::<host::Entity>(&mut report, &database, measured, "Menu.host", |records| {
         owner.host(records)
     })
     .await;
-    compare::<language::Entity>(&mut report, &database, &measured, "Menu.language", |records| {
+    compare::<language::Entity>(&mut report, &database, measured, "Menu.language", |records| {
         owner.language(records)
     })
     .await;
 
     let owner = owner_of::<llm_menu::Entity>(&database, "id = 11").await;
-    compare::<content::Entity>(&mut report, &database, &measured, "LlmMenu.content", |records| {
+    compare::<content::Entity>(&mut report, &database, measured, "LlmMenu.content", |records| {
         owner.content(records)
     })
     .await;
-    compare::<tag::Entity>(&mut report, &database, &measured, "LlmMenu.tag", |records| {
+    compare::<tag::Entity>(&mut report, &database, measured, "LlmMenu.tag", |records| {
         owner.tag(records)
     })
     .await;

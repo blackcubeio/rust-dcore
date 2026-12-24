@@ -1,0 +1,1781 @@
+{
+ "slugs": {
+  "home": 1,
+  "about": 2,
+  "aboutEn": 3,
+  "contact": 4,
+  "inactive": 5,
+  "noSitemap": 6,
+  "sitemapOff": 7,
+  "slugOff": 8,
+  "plain": 9,
+  "news": 10,
+  "bare": 11
+ },
+ "contents": {
+  "about": 1,
+  "aboutEn": 2,
+  "aboutDe": 3,
+  "home": 4,
+  "contact": 5,
+  "inactive": 6,
+  "noSitemap": 7,
+  "sitemapOff": 8,
+  "slugOff": 9,
+  "plain": 10,
+  "bare": 11
+ },
+ "tags": {
+  "news": 1,
+  "bare": 2
+ },
+ "exampleHostId": 2,
+ "tables": {
+  "hosts": [
+   {
+    "id": "1",
+    "name": "*",
+    "siteName": null,
+    "siteAlternateName": null,
+    "siteDescription": null,
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": null
+   },
+   {
+    "id": "2",
+    "name": "www.example.com",
+    "siteName": null,
+    "siteAlternateName": "Example",
+    "siteDescription": "An example site",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "languages": [
+   {
+    "id": "de",
+    "name": "Deutsh",
+    "main": 1,
+    "active": 0,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "en",
+    "name": "English",
+    "main": 1,
+    "active": 0,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "es",
+    "name": "Español",
+    "main": 1,
+    "active": 0,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "fr",
+    "name": "Français",
+    "main": 1,
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "it",
+    "name": "Italiano",
+    "main": 1,
+    "active": 0,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   }
+  ],
+  "contentTranslationGroups": [
+   {
+    "id": "1",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "slugs": [
+   {
+    "id": "1",
+    "hostId": "1",
+    "path": "/",
+    "targetUrl": null,
+    "httpCode": null,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "2",
+    "hostId": "1",
+    "path": "/a-propos",
+    "targetUrl": null,
+    "httpCode": null,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "3",
+    "hostId": "1",
+    "path": "about",
+    "targetUrl": null,
+    "httpCode": null,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "4",
+    "hostId": "2",
+    "path": "/contact",
+    "targetUrl": null,
+    "httpCode": null,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "5",
+    "hostId": "1",
+    "path": "/inactive",
+    "targetUrl": null,
+    "httpCode": null,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "6",
+    "hostId": "1",
+    "path": "/no-sitemap",
+    "targetUrl": null,
+    "httpCode": null,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "7",
+    "hostId": "1",
+    "path": "/sitemap-off",
+    "targetUrl": null,
+    "httpCode": null,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "8",
+    "hostId": "1",
+    "path": "/slug-off",
+    "targetUrl": null,
+    "httpCode": null,
+    "active": 0,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "9",
+    "hostId": "1",
+    "path": "/plain?a=1&b=<2>\"'",
+    "targetUrl": null,
+    "httpCode": null,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "10",
+    "hostId": "1",
+    "path": "/tags/news",
+    "targetUrl": null,
+    "httpCode": null,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "11",
+    "hostId": "1",
+    "path": "/bare",
+    "targetUrl": null,
+    "httpCode": null,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "elasticSchemas": [
+   {
+    "id": "1",
+    "name": "Organization",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"organizationType\": {\n            \"type\": \"string\",\n            \"multiple\": false,\n            \"format\": \"dropdownlist\",\n            \"items\": [\n                {\"title\": \"Organization\", \"value\": \"Organization\"},\n                {\"title\": \"Corporation\", \"value\": \"Corporation\"},\n                {\"title\": \"LocalBusiness\", \"value\": \"LocalBusiness\"},\n                {\"title\": \"OnlineStore\", \"value\": \"OnlineStore\"},\n                {\"title\": \"OnlineBusiness\", \"value\": \"OnlineBusiness\"},\n                {\"title\": \"EducationalOrganization\", \"value\": \"EducationalOrganization\"},\n                {\"title\": \"GovernmentOrganization\", \"value\": \"GovernmentOrganization\"},\n                {\"title\": \"MedicalOrganization\", \"value\": \"MedicalOrganization\"},\n                {\"title\": \"NGO\", \"value\": \"NGO\"},\n                {\"title\": \"SportsOrganization\", \"value\": \"SportsOrganization\"},\n                {\"title\": \"PerformingGroup\", \"value\": \"PerformingGroup\"},\n                {\"title\": \"Airline\", \"value\": \"Airline\"},\n                {\"title\": \"NewsMediaOrganization\", \"value\": \"NewsMediaOrganization\"},\n                {\"title\": \"ResearchOrganization\", \"value\": \"ResearchOrganization\"}\n            ],\n            \"title\": \"Organization type\",\n            \"description\": \"Schema.org subtype. Google recommends OnlineStore for e-commerce, LocalBusiness for brick-and-mortar.\",\n            \"default\": \"Organization\"\n        },\n        \"logo\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png, jpg, jpeg, svg\",\n            \"title\": \"Logo\",\n            \"description\": \"Square format recommended, minimum 112×112px. PNG, JPEG, SVG.\"\n        },\n        \"email\": {\n            \"type\": \"string\",\n            \"format\": \"email\",\n            \"maxLength\": 255,\n            \"title\": \"Contact email\",\n            \"description\": \"Organization's primary email.\"\n        },\n        \"telephone\": {\n            \"type\": \"string\",\n            \"pattern\": \"^\\\\+?[0-9\\\\s\\\\-\\\\.\\\\(\\\\)]{6,20}$\",\n            \"maxLength\": 30,\n            \"title\": \"Phone\",\n            \"description\": \"International format recommended: +33-1-42-68-53-00.\"\n        },\n        \"streetAddress\": {\n            \"type\": \"string\",\n            \"maxLength\": 255,\n            \"title\": \"Address\",\n            \"description\": \"Street number and name.\"\n        },\n        \"postalCode\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[A-Z0-9\\\\s\\\\-]{2,10}$\",\n            \"maxLength\": 10,\n            \"title\": \"Postal code\",\n            \"description\": \"E.g.: 75008, 10115, SW1A 1AA.\"\n        },\n        \"addressLocality\": {\n            \"type\": \"string\",\n            \"maxLength\": 255,\n            \"title\": \"City\"\n        },\n        \"addressRegion\": {\n            \"type\": \"string\",\n            \"maxLength\": 255,\n            \"title\": \"Region\",\n            \"description\": \"Department, state, or region.\"\n        },\n        \"addressCountry\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[A-Z]{2}$\",\n            \"maxLength\": 2,\n            \"title\": \"Country\",\n            \"description\": \"ISO 3166-1 alpha-2 code (FR, US, DE, GB…).\"\n        },\n        \"vatID\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[A-Z]{2}[A-Z0-9]{2,13}$\",\n            \"maxLength\": 15,\n            \"title\": \"VAT number\",\n            \"description\": \"Intra-community VAT (e.g.: FR12345678901).\"\n        },\n        \"iso6523Code\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[0-9]{4}:[A-Z0-9]+$\",\n            \"maxLength\": 30,\n            \"title\": \"ISO 6523 code / SIRET\",\n            \"description\": \"ISO 6523 legal identifier (e.g.: 0009:44306184100039 for a SIRET).\"\n        },\n        \"sameAs\": {\n            \"type\": \"string\",\n            \"format\": \"textarea\",\n            \"title\": \"Social networks and profiles\",\n            \"description\": \"One URL per line. LinkedIn, Twitter/X, Facebook, Instagram, YouTube, Wikidata…\"\n        },\n        \"contactType\": {\n            \"type\": \"string\",\n            \"multiple\": false,\n            \"format\": \"dropdownlist\",\n            \"items\": [\n                {\"title\": \"Customer service\", \"value\": \"customer service\"},\n                {\"title\": \"Sales\", \"value\": \"sales\"},\n                {\"title\": \"Technical support\", \"value\": \"technical support\"},\n                {\"title\": \"Billing\", \"value\": \"billing\"},\n                {\"title\": \"Reservations\", \"value\": \"reservations\"},\n                {\"title\": \"Credit card support\", \"value\": \"credit card support\"},\n                {\"title\": \"Emergency\", \"value\": \"emergency\"},\n                {\"title\": \"Baggage tracking\", \"value\": \"baggage tracking\"},\n                {\"title\": \"Roadside assistance\", \"value\": \"roadside assistance\"},\n                {\"title\": \"Package tracking\", \"value\": \"package tracking\"}\n            ],\n            \"title\": \"Contact type\",\n            \"description\": \"Primary contact point type.\"\n        },\n        \"foundingDate\": {\n            \"type\": \"string\",\n            \"pattern\": \"^\\\\d{4}(-\\\\d{2}(-\\\\d{2})?)?$\",\n            \"maxLength\": 10,\n            \"title\": \"Founding date\",\n            \"description\": \"Format: YYYY, YYYY-MM, or YYYY-MM-DD.\"\n        },\n        \"numberOfEmployees\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[0-9]+(-[0-9]+)?$\",\n            \"maxLength\": 15,\n            \"title\": \"Number of employees\",\n            \"description\": \"Exact number or range (e.g.: 3500, 10-50).\"\n        }\n    },\n    \"required\": []\n}\n",
+    "mdMapping": null,
+    "view": "organization",
+    "kind": "xeo",
+    "builtin": 1,
+    "hidden": 1,
+    "order": "0",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "2",
+    "name": "WebSite",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"inLanguage\": {\n            \"type\": \"string\",\n            \"pattern\": \"^[a-z]{2}(-[A-Z]{2})?$\",\n            \"maxLength\": 5,\n            \"title\": \"Primary language\",\n            \"description\": \"BCP 47 code: fr, fr-FR, en-US, de-DE…\"\n        },\n        \"hasSearchAction\": {\n            \"type\": \"boolean\",\n            \"format\": \"checkbox\",\n            \"title\": \"Enable Sitelinks Searchbox\",\n            \"description\": \"Google displays a search field directly in the results.\",\n            \"default\": false\n        },\n        \"searchTarget\": {\n            \"type\": \"string\",\n            \"format\": \"uri\",\n            \"pattern\": \"^https?://.+\\\\{search_term_string\\\\}.*$\",\n            \"maxLength\": 500,\n            \"title\": \"Search URL\",\n            \"description\": \"URL template with {search_term_string}. E.g.: https://www.example.com/search?q={search_term_string}\"\n        }\n    },\n    \"required\": []\n}\n",
+    "mdMapping": null,
+    "view": "website",
+    "kind": "xeo",
+    "builtin": 1,
+    "hidden": 1,
+    "order": "0",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "3",
+    "name": "RawData",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"rawData\": {\n            \"type\": \"string\",\n            \"format\": \"textarea\",\n            \"title\": \"Raw data\",\n            \"description\": \"Raw data\"\n        }\n    },\n    \"required\": [\n        \"rawData\"\n    ]\n}\n",
+    "mdMapping": null,
+    "view": "rawdata",
+    "kind": "xeo",
+    "builtin": 1,
+    "hidden": 1,
+    "order": "0",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "4",
+    "name": "Hero",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"overline\": {\n            \"type\": \"string\",\n            \"title\": \"Overline\",\n            \"description\": \"Section overline\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Hero title (h1)\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Teasing\",\n            \"description\": \"Teasing content\"\n        },\n        \"image\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png,jpg,svg\",\n            \"title\": \"Image\",\n            \"description\": \"Hero image\"\n        },\n        \"alt\": {\n            \"type\": \"string\",\n            \"title\": \"Alternate\",\n            \"description\": \"Image alt attribute\"\n        },\n        \"label\": {\n            \"type\": \"string\",\n            \"title\": \"Button\",\n            \"description\": \"CTA button label\"\n        },\n        \"route\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"CTA target element (internal route)\"\n        },\n        \"url\": {\n            \"type\": \"string\",\n            \"title\": \"Target (URL)\",\n            \"description\": \"Raw link (used if no route)\"\n        },\n        \"secondaryLabel\": {\n            \"type\": \"string\",\n            \"title\": \"Button\",\n            \"description\": \"Secondary CTA button label\"\n        },\n        \"secondaryRoute\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"Secondary CTA target element (internal route)\"\n        },\n        \"secondaryUrl\": {\n            \"type\": \"string\",\n            \"title\": \"Target (URL)\",\n            \"description\": \"Secondary Raw link (used if no route)\"\n        }\n    },\n    \"required\": [\"title\", \"description\", \"image\", \"alt\"]\n}\n",
+    "mdMapping": ":::start:hero\n{?overline}\n\n# {title}\n\n{description:rich}\n\n![{alt}]({image})\n\n[{?label}]({route} OR {url})\n[{?secondaryLabel}]({secondaryRoute} OR {secondaryUrl})\n:::end",
+    "view": "hero",
+    "kind": "page",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "1",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "5",
+    "name": "Section",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"level\": {\n            \"type\": \"string\",\n            \"format\": \"dropdownlist\",\n            \"multiple\": false,\n            \"items\": [\n                {\"value\": 2, \"title\": \"H2\"},\n                {\"value\": 3, \"title\": \"H3\"},\n                {\"value\": 4, \"title\": \"H4\"},\n                {\"value\": 5, \"title\": \"H5\"},\n                {\"value\": 6, \"title\": \"H6\"}\n            ],\n            \"title\": \"Level\",\n            \"description\": \"Heading level (h2-h6)\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Section title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Introduction\",\n            \"description\": \"Section introduction text\"\n        }\n    },\n    \"required\": [\"level\", \"title\"]\n}\n",
+    "mdMapping": ":::start:section\n{#level} {title}\n\n{?description:rich}\n:::end",
+    "view": "section",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "1",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "6",
+    "name": "Content",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"position\": {\n            \"type\": \"string\",\n            \"format\": \"dropdownlist\",\n            \"multiple\": false,\n            \"items\": [\n                {\"value\": \"right\", \"title\": \"Right\"},\n                {\"value\": \"left\", \"title\": \"Left\"}\n            ],\n            \"title\": \"Position\",\n            \"description\": \"Image position\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Text\",\n            \"description\": \"Text content\"\n        },\n        \"image\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png,jpg,svg\",\n            \"title\": \"Image\",\n            \"description\": \"Accompanying image\"\n        },\n        \"alt\": {\n            \"type\": \"string\",\n            \"title\": \"Alternate\",\n            \"description\": \"Image alt attribute\"\n        }\n    },\n    \"required\": [\"description\"]\n}\n",
+    "mdMapping": ":::start:content\n{description:rich}\n\n![{?alt}]({?image})\n:::end",
+    "view": "content",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "2",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "7",
+    "name": "Image",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"group\": {\n            \"type\": \"string\",\n            \"format\": \"checkbox\",\n            \"title\": \"Group\",\n            \"description\": \"Group with adjacent images\"\n        },\n        \"image\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png,jpg,svg\",\n            \"title\": \"Image\",\n            \"description\": \"Image file\"\n        },\n        \"alt\": {\n            \"type\": \"string\",\n            \"title\": \"Alternate\",\n            \"description\": \"Image alt attribute\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"title\": \"Caption\",\n            \"description\": \"Image caption\"\n        },\n        \"label\": {\n            \"type\": \"string\",\n            \"title\": \"Link\",\n            \"description\": \"Link text\"\n        },\n        \"route\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"Link target element (internal route)\"\n        },\n        \"url\": {\n            \"type\": \"string\",\n            \"title\": \"Target (URL)\",\n            \"description\": \"Raw link (used if no route)\"\n        }\n    },\n    \"required\": [\"image\", \"alt\"]\n}\n",
+    "mdMapping": ":::start:image\n![{alt}]({image})\n\n{?description}\n\n[{?label}]({route} OR {url})\n:::end",
+    "view": "image",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "3",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "8",
+    "name": "Callout",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"level\": {\n            \"type\": \"string\",\n            \"format\": \"dropdownlist\",\n            \"multiple\": false,\n            \"items\": [\n                {\"value\": \"info\", \"title\": \"Information\"},\n                {\"value\": \"warning\", \"title\": \"Warning\"},\n                {\"value\": \"success\", \"title\": \"Success\"},\n                {\"value\": \"danger\", \"title\": \"Danger\"}\n            ],\n            \"title\": \"Level\",\n            \"description\": \"Callout type\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Callout title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Content\",\n            \"description\": \"Callout content\"\n        }\n    },\n    \"required\": [\"description\"]\n}\n",
+    "mdMapping": ":::start:callout\n{?title}\n\n{description:rich}\n:::end",
+    "view": "callout",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "4",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "9",
+    "name": "CTA",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"level\": {\n            \"type\": \"string\",\n            \"format\": \"dropdownlist\",\n            \"multiple\": false,\n            \"items\": [\n                {\"value\": 2, \"title\": \"H2\"},\n                {\"value\": 3, \"title\": \"H3\"},\n                {\"value\": 4, \"title\": \"H4\"},\n                {\"value\": 5, \"title\": \"H5\"},\n                {\"value\": 6, \"title\": \"H6\"}\n            ],\n            \"title\": \"Level\",\n            \"description\": \"CTA heading level (h2-h6)\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"CTA title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Accompanying text\"\n        },\n        \"label\": {\n            \"type\": \"string\",\n            \"title\": \"Button\",\n            \"description\": \"Button label\"\n        },\n        \"route\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"Target element (internal route)\"\n        },\n        \"url\": {\n            \"type\": \"string\",\n            \"title\": \"Target (URL)\",\n            \"description\": \"Raw link (used if no route)\"\n        }\n    },\n    \"required\": [\"level\", \"title\"]\n}\n",
+    "mdMapping": ":::start:cta\n{#level} {title}\n\n{?description:rich}\n\n[{label}]({route} OR {url})\n:::end",
+    "view": "cta",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "5",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "10",
+    "name": "Media",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"url\": {\n            \"type\": \"string\",\n            \"title\": \"URL\",\n            \"description\": \"Media URL (YouTube, Vimeo, Spotify, SoundCloud, etc.)\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Media title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Media description\"\n        }\n    },\n    \"required\": [\"url\"]\n}\n",
+    "mdMapping": ":::start:media\n{?title}\n\n{url}\n\n{?description:rich}\n:::end",
+    "view": "media",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "6",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "11",
+    "name": "FAQ",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"group\": {\n            \"type\": \"string\",\n            \"format\": \"checkbox\",\n            \"title\": \"Group\",\n            \"description\": \"Group with adjacent FAQ\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Question\",\n            \"description\": \"FAQ question\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Answer\",\n            \"description\": \"Answer to the question\"\n        }\n    },\n    \"required\": [\"title\", \"description\"]\n}\n",
+    "mdMapping": ":::start:faq\n{title}\n\n{description:rich}\n:::end",
+    "view": "faq",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "7",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "12",
+    "name": "Code",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"language\": {\n            \"type\": \"string\",\n            \"format\": \"dropdownlist\",\n            \"multiple\": false,\n            \"items\": [\n                {\"value\": \"php\", \"title\": \"PHP\"},\n                {\"value\": \"sql\", \"title\": \"SQL\"},\n                {\"value\": \"json\", \"title\": \"JSON\"},\n                {\"value\": \"typescript\", \"title\": \"Typescript\"},\n                {\"value\": \"html\", \"title\": \"HTML\"},\n                {\"value\": \"scss\", \"title\": \"SCSS\"},\n                {\"value\": \"javascript\", \"title\": \"Javascript\"},\n                {\"value\": \"css\", \"title\": \"CSS\"},\n                {\"value\": \"bash\", \"title\": \"Bash\"},\n                {\"value\": \"graphql\", \"title\": \"GraphQL\"},\n                {\"value\": \"yaml\", \"title\": \"YAML\"},\n                {\"value\": \"xml\", \"title\": \"XML\"},\n                {\"value\": \"markdown\", \"title\": \"Markdown\"}\n            ],\n            \"title\": \"Language\",\n            \"description\": \"Language for syntax highlighting\"\n        },\n        \"filename\": {\n            \"type\": \"string\",\n            \"title\": \"Name\",\n            \"description\": \"File name\"\n        },\n        \"code\": {\n            \"type\": \"string\",\n            \"format\": \"textarea\",\n            \"title\": \"Code\",\n            \"description\": \"Code block\"\n        }\n    },\n    \"required\": [\"language\", \"code\"]\n}\n",
+    "mdMapping": ":::start:code\n{?filename}\n```{language}\n{code}\n```\n\n:::end",
+    "view": "code",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "8",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "13",
+    "name": "Contact",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"route\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"Contact target element (leave empty to use self url)\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Section description\"\n        },\n        \"successTitle\": {\n            \"type\": \"string\",\n            \"title\": \"Success title\",\n            \"description\": \"Success title (h2)\"\n        },\n        \"successDescription\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Success\",\n            \"description\": \"Success message\"\n        }\n    },\n    \"required\": [\"successTitle\", \"successDescription\"]\n}\n",
+    "mdMapping": ":::start:contact\n{?description:rich}\n\n## {successTitle}\n\n{successDescription:rich}\n:::end",
+    "view": "contact",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "9",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "14",
+    "name": "Feature",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"group\": {\n            \"type\": \"string\",\n            \"format\": \"checkbox\",\n            \"title\": \"Group\",\n            \"description\": \"Group with adjacent features\"\n        },\n        \"icon\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"svg\",\n            \"title\": \"Icon\",\n            \"description\": \"Icon file\"\n        },\n        \"alt\": {\n            \"type\": \"string\",\n            \"title\": \"Alternate\",\n            \"description\": \"Icon alt attribute\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Feature title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"textarea\",\n            \"title\": \"Description\",\n            \"description\": \"Feature description\"\n        },\n        \"route\": {\n            \"type\": \"string\",\n            \"field\": \"routes\",\n            \"title\": \"Target\",\n            \"description\": \"Feature description (internal route)\"\n        },\n        \"url\": {\n            \"type\": \"string\",\n            \"title\": \"Target (URL)\",\n            \"description\": \"Feature description link (used if no route)\"\n        }\n    },\n    \"required\": [\"icon\", \"alt\", \"title\", \"description\"]\n}\n",
+    "mdMapping": ":::start:feature\n![{alt}]({icon})\n\n{title}\n\n{description}\n\n[{?title}]({?url})\n:::end",
+    "view": "feature",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "10",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "15",
+    "name": "Stat",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"group\": {\n            \"type\": \"string\",\n            \"format\": \"checkbox\",\n            \"title\": \"Group\",\n            \"description\": \"Group with adjacent stats\"\n        },\n        \"title\": {\n            \"type\": \"string\",\n            \"title\": \"Title\",\n            \"description\": \"Stat title\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"title\": \"Description\",\n            \"description\": \"Stat description\"\n        }\n    },\n    \"required\": [\"title\", \"description\"]\n}\n",
+    "mdMapping": ":::start:stat\n{title}\n\n{description}\n:::end",
+    "view": "stat",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "11",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "16",
+    "name": "Error",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Accompanying text\"\n        }\n    },\n    \"required\": []\n}\n",
+    "mdMapping": null,
+    "view": "error",
+    "kind": "bloc",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "12",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "17",
+    "name": "WebPage",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"name\": {\n            \"type\": \"string\",\n            \"title\": \"Name\",\n            \"description\": \"Page name\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Page description\"\n        },\n        \"image\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png,jpg,svg\",\n            \"title\": \"Image\",\n            \"description\": \"Main image\"\n        }\n    },\n    \"required\": [\"name\"]\n}\n",
+    "mdMapping": null,
+    "view": "webpage",
+    "kind": "xeo",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "1",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "18",
+    "name": "FAQ",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"name\": {\n            \"type\": \"string\",\n            \"title\": \"Question\",\n            \"description\": \"Question text\"\n        },\n        \"acceptedAnswer\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Answer\",\n            \"description\": \"Accepted answer\"\n        }\n    },\n    \"required\": [\"name\", \"acceptedAnswer\"]\n}\n",
+    "mdMapping": null,
+    "view": "faq",
+    "kind": "xeo",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "2",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "19",
+    "name": "Image",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"name\": {\n            \"type\": \"string\",\n            \"title\": \"Name\",\n            \"description\": \"Image name\"\n        },\n        \"caption\": {\n            \"type\": \"string\",\n            \"title\": \"Caption\",\n            \"description\": \"Image caption\"\n        },\n        \"contentUrl\": {\n            \"type\": \"string\",\n            \"format\": \"file\",\n            \"fileType\": \"png,jpg,svg\",\n            \"title\": \"URL\",\n            \"description\": \"Image file URL\"\n        }\n    },\n    \"required\": [\"name\", \"contentUrl\"]\n}\n",
+    "mdMapping": null,
+    "view": "image",
+    "kind": "xeo",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "3",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   },
+   {
+    "id": "20",
+    "name": "Video",
+    "schema": "{\n    \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n    \"type\": \"object\",\n    \"properties\": {\n        \"name\": {\n            \"type\": \"string\",\n            \"title\": \"Name\",\n            \"description\": \"Video name\"\n        },\n        \"description\": {\n            \"type\": \"string\",\n            \"format\": \"wysiwyg\",\n            \"options\": {\n                \"theme\": \"snow\",\n                \"modules\": {\n                    \"toolbar\": [[\"bold\", \"italic\", \"underline\", \"strike\"], [{\"list\": \"bullet\"}], [\"link\"]]\n                },\n                \"formats\": [\"bold\", \"italic\", \"link\", \"underline\", \"strike\", \"list\"]\n            },\n            \"title\": \"Description\",\n            \"description\": \"Video description\"\n        },\n        \"contentUrl\": {\n            \"type\": \"string\",\n            \"title\": \"URL\",\n            \"description\": \"Video URL\"\n        }\n    },\n    \"required\": [\"name\", \"contentUrl\"]\n}\n",
+    "mdMapping": null,
+    "view": "video",
+    "kind": "xeo",
+    "builtin": 1,
+    "hidden": 0,
+    "order": "4",
+    "active": 1,
+    "dateCreate": "2026-11-30 17:43:11",
+    "dateUpdate": "2026-11-30 17:43:11"
+   }
+  ],
+  "contents": [
+   {
+    "id": "1",
+    "name": "À propos",
+    "slugId": "2",
+    "languageId": "fr",
+    "translationGroupId": "1",
+    "typeId": null,
+    "elasticSchemaId": null,
+    "path": "1",
+    "left": "1.0000000000000000000000",
+    "right": "2.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "dateStart": null,
+    "dateEnd": null,
+    "_extras": null,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-03-04 23:30:00"
+   },
+   {
+    "id": "2",
+    "name": "About",
+    "slugId": "3",
+    "languageId": "en",
+    "translationGroupId": "1",
+    "typeId": null,
+    "elasticSchemaId": "4",
+    "path": "2",
+    "left": "2.0000000000000000000000",
+    "right": "3.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "dateStart": null,
+    "dateEnd": null,
+    "_extras": "{\"title\":\"About <em>us<\\/em>\",\"description\":\"<p>Who we are<\\/p>\"}",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-03-04 23:30:00"
+   },
+   {
+    "id": "3",
+    "name": "Über uns",
+    "slugId": null,
+    "languageId": "de",
+    "translationGroupId": "1",
+    "typeId": null,
+    "elasticSchemaId": null,
+    "path": "3",
+    "left": "3.0000000000000000000000",
+    "right": "4.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "dateStart": null,
+    "dateEnd": null,
+    "_extras": null,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-03-04 23:30:00"
+   },
+   {
+    "id": "4",
+    "name": "Accueil",
+    "slugId": "1",
+    "languageId": "fr",
+    "translationGroupId": null,
+    "typeId": null,
+    "elasticSchemaId": "4",
+    "path": "4",
+    "left": "4.0000000000000000000000",
+    "right": "5.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "dateStart": null,
+    "dateEnd": null,
+    "_extras": "{\"overline\":\"Bienvenue\",\"title\":\"Un <em>CMS<\\/em> &amp; plus\",\"description\":\"<p>Texte <strong>riche<\\/strong> &eacute;crit\\nsur deux lignes<\\/p><ul><li>un<\\/li><li>deux<\\/li><\\/ul>\",\"image\":\"@blfs\\/seo\\/hero.png\",\"alt\":\"H\\u00e9ro\",\"label\":\"En savoir plus\",\"route\":\"dcore-c-1\",\"secondaryLabel\":\"Contact\",\"secondaryUrl\":\"https:\\/\\/example.org\\/contact\"}",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-03-04 23:30:00"
+   },
+   {
+    "id": "5",
+    "name": "Contact",
+    "slugId": "4",
+    "languageId": "en",
+    "translationGroupId": null,
+    "typeId": null,
+    "elasticSchemaId": null,
+    "path": "5",
+    "left": "5.0000000000000000000000",
+    "right": "6.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "dateStart": null,
+    "dateEnd": null,
+    "_extras": null,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-03-04 23:30:00"
+   },
+   {
+    "id": "6",
+    "name": "Inactive",
+    "slugId": "5",
+    "languageId": "fr",
+    "translationGroupId": null,
+    "typeId": null,
+    "elasticSchemaId": null,
+    "path": "6",
+    "left": "6.0000000000000000000000",
+    "right": "7.0000000000000000000000",
+    "level": "1",
+    "active": 0,
+    "dateStart": null,
+    "dateEnd": null,
+    "_extras": null,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-03-04 23:30:00"
+   },
+   {
+    "id": "7",
+    "name": "No sitemap",
+    "slugId": "6",
+    "languageId": "fr",
+    "translationGroupId": null,
+    "typeId": null,
+    "elasticSchemaId": null,
+    "path": "7",
+    "left": "7.0000000000000000000000",
+    "right": "8.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "dateStart": null,
+    "dateEnd": null,
+    "_extras": null,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-03-04 23:30:00"
+   },
+   {
+    "id": "8",
+    "name": "Sitemap off",
+    "slugId": "7",
+    "languageId": "fr",
+    "translationGroupId": null,
+    "typeId": null,
+    "elasticSchemaId": null,
+    "path": "8",
+    "left": "8.0000000000000000000000",
+    "right": "9.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "dateStart": null,
+    "dateEnd": null,
+    "_extras": null,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-03-04 23:30:00"
+   },
+   {
+    "id": "9",
+    "name": "Slug off",
+    "slugId": "8",
+    "languageId": "fr",
+    "translationGroupId": null,
+    "typeId": null,
+    "elasticSchemaId": null,
+    "path": "9",
+    "left": "9.0000000000000000000000",
+    "right": "10.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "dateStart": null,
+    "dateEnd": null,
+    "_extras": null,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-03-04 23:30:00"
+   },
+   {
+    "id": "10",
+    "name": "Plain",
+    "slugId": "9",
+    "languageId": null,
+    "translationGroupId": null,
+    "typeId": null,
+    "elasticSchemaId": null,
+    "path": "10",
+    "left": "10.0000000000000000000000",
+    "right": "11.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "dateStart": null,
+    "dateEnd": null,
+    "_extras": null,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-03-04 23:30:00"
+   },
+   {
+    "id": "11",
+    "name": "Bare",
+    "slugId": "11",
+    "languageId": "fr",
+    "translationGroupId": null,
+    "typeId": null,
+    "elasticSchemaId": null,
+    "path": "11",
+    "left": "11.0000000000000000000000",
+    "right": "12.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "dateStart": null,
+    "dateEnd": null,
+    "_extras": null,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-03-04 23:30:00"
+   }
+  ],
+  "tags": [
+   {
+    "id": "1",
+    "name": "News",
+    "slugId": "10",
+    "languageId": "fr",
+    "translationGroupId": null,
+    "typeId": null,
+    "elasticSchemaId": "4",
+    "path": "1",
+    "left": "1.0000000000000000000000",
+    "right": "2.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "_extras": "{\"title\":\"Les nouvelles\",\"description\":\"Sans balise\"}",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-01-02 00:10:00"
+   },
+   {
+    "id": "2",
+    "name": "Bare tag",
+    "slugId": null,
+    "languageId": null,
+    "translationGroupId": null,
+    "typeId": null,
+    "elasticSchemaId": null,
+    "path": "2",
+    "left": "2.0000000000000000000000",
+    "right": "3.0000000000000000000000",
+    "level": "1",
+    "active": 1,
+    "_extras": null,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-01-02 00:10:00"
+   }
+  ],
+  "blocs": [
+   {
+    "id": "1",
+    "elasticSchemaId": "5",
+    "_extras": "{\"level\":\"2\",\"title\":\"Un titre\\n  sur deux lignes\",\"description\":\"<p>Un <a href=\\\"dcore-c-1\\\">lien interne<\\/a>, un <a href=\\\"\\/chemin\\\">chemin<\\/a>, un <a href=\\\"https:\\/\\/example.org\\/x\\\">lien externe<\\/a>, une <a href=\\\"#ancre\\\">ancre<\\/a>, un <a href=\\\"mailto:a@example.org\\\">courriel<\\/a> et une <a href=\\\"dcore-t-1\\\">route de tag<\\/a>.<\\/p>\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "2",
+    "elasticSchemaId": "5",
+    "_extras": "{\"level\":\"0\",\"title\":\"Sans niveau\",\"description\":\"\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "3",
+    "elasticSchemaId": "5",
+    "_extras": "{\"level\":\"3\",\"title\":\"\",\"description\":\"<p>Sans titre<\\/p>\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "4",
+    "elasticSchemaId": "6",
+    "_extras": "{\"position\":\"left\",\"description\":\"<p>Un paragraphe.<\\/p><p>Un autre, avec <em>emphase<\\/em>.<\\/p>\",\"image\":\"@blfs\\/seo\\/photo.png\",\"alt\":\"Une photo\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "5",
+    "elasticSchemaId": "6",
+    "_extras": "{\"description\":\"<p>Sans image<\\/p>\",\"image\":\"\",\"alt\":\"\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "6",
+    "elasticSchemaId": "7",
+    "_extras": "{\"image\":\"@blfs\\/seo\\/missing.png\",\"alt\":\"Absente\",\"description\":\"Une image absente\",\"label\":\"Voir\",\"url\":\"https:\\/\\/example.org\\/voir\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "7",
+    "elasticSchemaId": "7",
+    "_extras": "{\"image\":\"@blfs\\/seo\\/photo.png\",\"alt\":\"Pr\\u00e9sente\",\"description\":\"\",\"label\":\"Lire\",\"route\":\"dcore-c-999999999\",\"url\":\"\\/repli\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "8",
+    "elasticSchemaId": "9",
+    "_extras": "{\"level\":\"2\",\"title\":\"Agir\",\"description\":\"<p>Maintenant<\\/p>\",\"label\":\"Aller\",\"route\":\"\",\"url\":\"\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "9",
+    "elasticSchemaId": "9",
+    "_extras": "{\"level\":\"4\",\"title\":\"\\u00c9crire\",\"label\":\"Contact\",\"url\":\"\\/\\/cdn.example.org\\/contact\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "10",
+    "elasticSchemaId": "12",
+    "_extras": "{\"language\":\"php\",\"filename\":\"index.php\",\"code\":\"<?php\\n\\necho '<b>bold<\\/b>';\\n\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "11",
+    "elasticSchemaId": "16",
+    "_extras": "{\"description\":\"<p>Sans gabarit<\\/p>\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "12",
+    "elasticSchemaId": "11",
+    "_extras": "{\"title\":\"Une question ?\",\"description\":\"<p>Une r\\u00e9ponse.<\\/p>\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "13",
+    "elasticSchemaId": "15",
+    "_extras": "{\"title\":\"42\",\"description\":\"<strong>pour cent<\\/strong>\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "14",
+    "elasticSchemaId": "14",
+    "_extras": "{\"icon\":\"@blfs\\/seo\\/logo.png\",\"alt\":\"Logo\",\"title\":\"Rapide\",\"description\":\"Une ligne\\n\\n\\n\\nUne autre\",\"url\":\"guide\\/demarrer\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "15",
+    "elasticSchemaId": "10",
+    "_extras": "{\"url\":\"https:\\/\\/example.org\\/video.mp4\",\"title\":\"\",\"description\":\"\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "16",
+    "elasticSchemaId": "8",
+    "_extras": "{\"level\":\"info\",\"title\":\"Note\",\"description\":\"<p>Inactif<\\/p>\"}",
+    "active": 0,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "17",
+    "elasticSchemaId": "15",
+    "_extras": "{\"title\":\"7\",\"description\":\"nouvelles\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "18",
+    "elasticSchemaId": "4",
+    "_extras": "{\"overline\":\"Le surtitre\",\"title\":\"Le <em>titre<\\/em> du h\\u00e9ros\",\"description\":\"<p>La description du h\\u00e9ros<\\/p>\",\"image\":\"@blfs\\/seo\\/photo.png\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "19",
+    "elasticSchemaId": "4",
+    "_extras": "{\"title\":\"Un second h\\u00e9ros\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "20",
+    "elasticSchemaId": "18",
+    "_extras": "{\"name\":\"Premi\\u00e8re <b>question<\\/b> ?\",\"acceptedAnswer\":\"<p>Premi\\u00e8re r\\u00e9ponse.<\\/p>\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "21",
+    "elasticSchemaId": "18",
+    "_extras": "{\"name\":\"Question inactive\",\"acceptedAnswer\":\"x\"}",
+    "active": 0,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "22",
+    "elasticSchemaId": "18",
+    "_extras": "{\"name\":\"\",\"acceptedAnswer\":\"Sans question\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "23",
+    "elasticSchemaId": "18",
+    "_extras": "{\"name\":\"Sans r\\u00e9ponse\",\"acceptedAnswer\":\"\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "24",
+    "elasticSchemaId": "19",
+    "_extras": "{\"name\":\"Une image\",\"caption\":\"Sa <i>l\\u00e9gende<\\/i>\",\"contentUrl\":\"@blfs\\/seo\\/photo.png\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "25",
+    "elasticSchemaId": "19",
+    "_extras": "{\"name\":\"\",\"caption\":\"\",\"contentUrl\":\"@blfs\\/seo\\/missing.png\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "26",
+    "elasticSchemaId": "20",
+    "_extras": "{\"name\":\"Une vid\\u00e9o\",\"description\":\"<p>Sa description<\\/p>\",\"contentUrl\":\"https:\\/\\/example.org\\/video.mp4\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "27",
+    "elasticSchemaId": "20",
+    "_extras": "{\"name\":\"\",\"description\":\"\",\"contentUrl\":\"\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "28",
+    "elasticSchemaId": "17",
+    "_extras": "{\"name\":\"Hors graphe\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "29",
+    "elasticSchemaId": "18",
+    "_extras": "{\"name\":\"\",\"acceptedAnswer\":\"\"}",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "contents_blocs": [
+   {
+    "contentId": "4",
+    "blocId": "1",
+    "order": "1",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "2",
+    "order": "2",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "3",
+    "order": "3",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "4",
+    "order": "4",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "5",
+    "order": "5",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "6",
+    "order": "6",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "7",
+    "order": "7",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "8",
+    "order": "8",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "9",
+    "order": "9",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "10",
+    "order": "10",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "11",
+    "order": "11",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "12",
+    "order": "12",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "13",
+    "order": "13",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "14",
+    "order": "14",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "15",
+    "order": "15",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "blocId": "16",
+    "order": "16",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "tags_blocs": [
+   {
+    "tagId": "1",
+    "blocId": "17",
+    "order": "1",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "xeos": [
+   {
+    "id": "1",
+    "slugId": "1",
+    "canonicalSlugId": "2",
+    "title": "Accueil <b>SEO</b>",
+    "image": "@blfs/seo/hero.png",
+    "description": "La description &amp; le reste",
+    "noindex": 1,
+    "nofollow": 0,
+    "og": 1,
+    "ogType": null,
+    "twitter": 1,
+    "twitterCard": "summary_large_image",
+    "jsonldType": "Article",
+    "speakable": 1,
+    "keywords": "cms\n\n php \n0\n",
+    "accessibleForFree": 1,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "2",
+    "slugId": "2",
+    "canonicalSlugId": null,
+    "title": "À propos",
+    "image": null,
+    "description": null,
+    "noindex": 0,
+    "nofollow": 1,
+    "og": 1,
+    "ogType": "article",
+    "twitter": 0,
+    "twitterCard": null,
+    "jsonldType": "WebPage",
+    "speakable": 0,
+    "keywords": null,
+    "accessibleForFree": 0,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "3",
+    "slugId": "3",
+    "canonicalSlugId": null,
+    "title": "0",
+    "image": null,
+    "description": "",
+    "noindex": 0,
+    "nofollow": 0,
+    "og": 0,
+    "ogType": null,
+    "twitter": 0,
+    "twitterCard": null,
+    "jsonldType": "WebPage",
+    "speakable": 0,
+    "keywords": null,
+    "accessibleForFree": 1,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "4",
+    "slugId": "4",
+    "canonicalSlugId": null,
+    "title": "Contact us",
+    "image": "@blfs/seo/missing.png",
+    "description": null,
+    "noindex": 0,
+    "nofollow": 0,
+    "og": 0,
+    "ogType": null,
+    "twitter": 0,
+    "twitterCard": null,
+    "jsonldType": "WebPage",
+    "speakable": 0,
+    "keywords": null,
+    "accessibleForFree": 1,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "5",
+    "slugId": "6",
+    "canonicalSlugId": null,
+    "title": "Inactive xeo",
+    "image": null,
+    "description": null,
+    "noindex": 0,
+    "nofollow": 0,
+    "og": 1,
+    "ogType": null,
+    "twitter": 0,
+    "twitterCard": null,
+    "jsonldType": "WebPage",
+    "speakable": 0,
+    "keywords": null,
+    "accessibleForFree": 1,
+    "active": 0,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "6",
+    "slugId": "10",
+    "canonicalSlugId": null,
+    "title": "  ",
+    "image": null,
+    "description": null,
+    "noindex": 0,
+    "nofollow": 0,
+    "og": 0,
+    "ogType": null,
+    "twitter": 1,
+    "twitterCard": null,
+    "jsonldType": "WebPage",
+    "speakable": 0,
+    "keywords": null,
+    "accessibleForFree": 1,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "xeos_blocs": [
+   {
+    "xeoId": "1",
+    "blocId": "18",
+    "order": "1",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "xeoId": "1",
+    "blocId": "19",
+    "order": "2",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "xeoId": "1",
+    "blocId": "20",
+    "order": "3",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "xeoId": "1",
+    "blocId": "21",
+    "order": "4",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "xeoId": "1",
+    "blocId": "22",
+    "order": "5",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "xeoId": "1",
+    "blocId": "23",
+    "order": "6",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "xeoId": "1",
+    "blocId": "24",
+    "order": "7",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "xeoId": "1",
+    "blocId": "25",
+    "order": "8",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "xeoId": "1",
+    "blocId": "26",
+    "order": "9",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "xeoId": "1",
+    "blocId": "27",
+    "order": "10",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "xeoId": "1",
+    "blocId": "28",
+    "order": "11",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "xeoId": "3",
+    "blocId": "29",
+    "order": "1",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "schemas_schemas": [
+   {
+    "regularElasticSchemaId": "4",
+    "xeoElasticSchemaId": "17",
+    "mapping": "{\n    \"mapping\": {\n        \"title\": \"name\",\n        \"description\": \"description\",\n        \"image\": \"image\"\n    }\n}",
+    "dateCreate": "2026-11-30 17:43:14",
+    "dateUpdate": "2026-11-30 17:43:14"
+   },
+   {
+    "regularElasticSchemaId": "7",
+    "xeoElasticSchemaId": "19",
+    "mapping": "{\n    \"mapping\": {\n        \"alt\": \"name\",\n        \"description\": \"caption\",\n        \"image\": \"contentUrl\"\n    }\n}",
+    "dateCreate": "2026-11-30 17:43:14",
+    "dateUpdate": "2026-11-30 17:43:14"
+   },
+   {
+    "regularElasticSchemaId": "10",
+    "xeoElasticSchemaId": "20",
+    "mapping": "{\n    \"mapping\": {\n        \"title\": \"name\",\n        \"description\": \"description\",\n        \"url\": \"contentUrl\"\n    }\n}",
+    "dateCreate": "2026-11-30 17:43:14",
+    "dateUpdate": "2026-11-30 17:43:14"
+   },
+   {
+    "regularElasticSchemaId": "11",
+    "xeoElasticSchemaId": "18",
+    "mapping": "{\n    \"mapping\": {\n        \"title\": \"name\",\n        \"description\": \"acceptedAnswer\"\n    }\n}",
+    "dateCreate": "2026-11-30 17:43:14",
+    "dateUpdate": "2026-11-30 17:43:14"
+   }
+  ],
+  "sitemaps": [
+   {
+    "id": "1",
+    "slugId": "1",
+    "frequency": "daily",
+    "priority": "0.8",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "2",
+    "slugId": "2",
+    "frequency": "daily",
+    "priority": "0.5",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "3",
+    "slugId": "3",
+    "frequency": "monthly",
+    "priority": "0",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "4",
+    "slugId": "4",
+    "frequency": "weekly",
+    "priority": "1",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "5",
+    "slugId": "5",
+    "frequency": "daily",
+    "priority": "0.5",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "6",
+    "slugId": "7",
+    "frequency": "daily",
+    "priority": "0.5",
+    "active": 0,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "7",
+    "slugId": "8",
+    "frequency": "daily",
+    "priority": "0.5",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "8",
+    "slugId": "9",
+    "frequency": "",
+    "priority": "0.25",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "9",
+    "slugId": "10",
+    "frequency": "weekly",
+    "priority": "1",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "parameters": [
+   {
+    "domain": "PROJECT",
+    "name": "NAME",
+    "value": "  Le projet  ",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "domain": "PROJECT",
+    "name": "NAME.EN",
+    "value": "The project",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "domain": "PROJECT",
+    "name": "SUMMARY",
+    "value": " Un résumé\nsur deux lignes ",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "domain": "PROJECT",
+    "name": "SUMMARY.EN",
+    "value": "   ",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "globalXeos": [
+   {
+    "hostId": "1",
+    "name": "Blackcube",
+    "kind": "Organization",
+    "elasticSchemaId": "1",
+    "active": 1,
+    "_extras": "{\"organizationType\":\"Corporation\",\"logo\":\"@blfs\\/seo\\/logo.png\",\"email\":\"contact@example.org\",\"telephone\":\"+33 1 00 00 00 00\",\"streetAddress\":\"1 rue de la Paix\",\"postalCode\":\"75002\",\"addressLocality\":\"Paris\",\"addressRegion\":\"\",\"addressCountry\":\"FR\",\"vatID\":\"FR00000000000\",\"iso6523Code\":\"0\",\"sameAs\":\"https:\\/\\/a.example\\n\\n https:\\/\\/b.example \\n0\\n\",\"contactType\":\"customer service\",\"foundingDate\":\"2010\",\"numberOfEmployees\":\"12\"}",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "hostId": "1",
+    "name": "Robots",
+    "kind": "Robots",
+    "elasticSchemaId": "3",
+    "active": 1,
+    "_extras": "{\"rawData\":\"User-agent: *\\nDisallow: \\/admin\\nSitemap: https:\\/\\/localhost\\/sitemap.xml\"}",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "hostId": "1",
+    "name": "Sitemap",
+    "kind": "Sitemap",
+    "elasticSchemaId": "3",
+    "active": 1,
+    "_extras": "{\"rawData\":\"\"}",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "hostId": "1",
+    "name": "Le site",
+    "kind": "WebSite",
+    "elasticSchemaId": "2",
+    "active": 1,
+    "_extras": "{\"inLanguage\":\"fr-FR\",\"hasSearchAction\":true,\"searchTarget\":\"https:\\/\\/example.org\\/search?q={search_term_string}\"}",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "hostId": "2",
+    "name": "",
+    "kind": "Organization",
+    "elasticSchemaId": "1",
+    "active": 1,
+    "_extras": "{\"logo\":\"@blfs\\/seo\\/missing.png\",\"sameAs\":\"\\n\"}",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "hostId": "2",
+    "name": "Robots",
+    "kind": "Robots",
+    "elasticSchemaId": "3",
+    "active": 0,
+    "_extras": "{\"rawData\":\"User-agent: none\"}",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "hostId": "2",
+    "name": "Example",
+    "kind": "WebSite",
+    "elasticSchemaId": "2",
+    "active": 0,
+    "_extras": "{\"inLanguage\":\"en\"}",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "authors": [
+   {
+    "id": "1",
+    "firstname": "Ada",
+    "lastname": "Lovelace",
+    "email": null,
+    "jobTitle": "Mathématicienne",
+    "worksFor": "Analytical Engines",
+    "knowsAbout": "Calcul\n\n  Programmes \n0",
+    "sameAs": "https://a.example/ada\nhttps://b.example/ada",
+    "url": "https://example.org/ada",
+    "image": "@blfs/seo/author.png",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "2",
+    "firstname": "",
+    "lastname": "",
+    "email": null,
+    "jobTitle": "Sans nom",
+    "worksFor": null,
+    "knowsAbout": null,
+    "sameAs": null,
+    "url": null,
+    "image": null,
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "3",
+    "firstname": "Grace",
+    "lastname": "",
+    "email": null,
+    "jobTitle": null,
+    "worksFor": null,
+    "knowsAbout": null,
+    "sameAs": "\n \n",
+    "url": null,
+    "image": "@blfs/seo/missing.png",
+    "active": 1,
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "contents_authors": [
+   {
+    "contentId": "2",
+    "authorId": "1",
+    "order": "1",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "2",
+    "authorId": "3",
+    "order": "2",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "authorId": "1",
+    "order": "1",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "contentId": "4",
+    "authorId": "2",
+    "order": "2",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   }
+  ],
+  "llmMenus": [
+   {
+    "id": "1",
+    "name": "Racine",
+    "description": "La racine",
+    "contentId": "4",
+    "tagId": null,
+    "path": "1",
+    "left": "1.0000000000000000000000",
+    "right": "2.0000000000000000000000",
+    "level": "1",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "2",
+    "name": "Documentation",
+    "description": "Les guides",
+    "contentId": null,
+    "tagId": null,
+    "path": "1.1",
+    "left": "1.5000000000000000000000",
+    "right": "1.6666666666667000000000",
+    "level": "2",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "3",
+    "name": "À propos",
+    "description": "Qui nous sommes",
+    "contentId": "1",
+    "tagId": null,
+    "path": "1.1.1",
+    "left": "1.6000000000000000000000",
+    "right": "1.6250000000000000000000",
+    "level": "3",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "4",
+    "name": "  ",
+    "description": null,
+    "contentId": null,
+    "tagId": "1",
+    "path": "1.1.2",
+    "left": "1.6250000000000000000000",
+    "right": "1.6363636363636000000000",
+    "level": "3",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "5",
+    "name": "Sans lien",
+    "description": "Un nœud sans élément",
+    "contentId": null,
+    "tagId": null,
+    "path": "1.1.3",
+    "left": "1.6363636363636000000000",
+    "right": "1.6428571428571000000000",
+    "level": "3",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "6",
+    "name": "Inactive",
+    "description": null,
+    "contentId": "6",
+    "tagId": null,
+    "path": "1.1.4",
+    "left": "1.6428571428571000000000",
+    "right": "1.6470588235294000000000",
+    "level": "3",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "7",
+    "name": "Slug off",
+    "description": null,
+    "contentId": "9",
+    "tagId": null,
+    "path": "1.1.5",
+    "left": "1.6470588235294000000000",
+    "right": "1.6500000000000000000000",
+    "level": "3",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "8",
+    "name": "",
+    "description": "  ",
+    "contentId": "10",
+    "tagId": null,
+    "path": "1.2",
+    "left": "1.6666666666667000000000",
+    "right": "1.7500000000000000000000",
+    "level": "2",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "9",
+    "name": "Bare",
+    "description": "Bare",
+    "contentId": "11",
+    "tagId": null,
+    "path": "1.2.1",
+    "left": "1.7142857142857000000000",
+    "right": "1.7272727272727000000000",
+    "level": "3",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "10",
+    "name": "Accueil encore",
+    "description": "Un contenu complet",
+    "contentId": "4",
+    "tagId": null,
+    "path": "1.2.1.1",
+    "left": "1.7222222222222000000000",
+    "right": "1.7241379310345000000000",
+    "level": "4",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "11",
+    "name": "",
+    "description": null,
+    "contentId": null,
+    "tagId": null,
+    "path": "1.3",
+    "left": "1.7500000000000000000000",
+    "right": "1.8000000000000000000000",
+    "level": "2",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "12",
+    "name": "Root",
+    "description": null,
+    "contentId": "2",
+    "tagId": null,
+    "path": "2",
+    "left": "2.0000000000000000000000",
+    "right": "3.0000000000000000000000",
+    "level": "1",
+    "dateCreate": "2026-12-23 22:01:44",
+    "dateUpdate": "2026-12-23 22:01:44"
+   },
+   {
+    "id": "13",
+    "name": "Contact",
+    "description": "Write to us",
+    "contentId": "5",
+    "tagId": null,
+    "path": "2.1",
+    "left": "2.5000000000000000000000",
+    "right": "2.6666666666667000000000",
+    "level": "2",
+    "dateCreate": "2026-12-23 22:01:45",
+    "dateUpdate": "2026-12-23 22:01:45"
+   }
+  ]
+ }
+}
