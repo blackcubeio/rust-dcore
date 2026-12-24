@@ -64,7 +64,7 @@ MariaDB.
 | Preview | a context read by a manager | `PreviewData`, given to `scope()` |
 | Relevance of a search | read on the record | orders the results, is not given |
 | Pagination | `ActiveQueryPaginator` | `count()`, `limit()`, `offset()`, or the paginator of sea-orm |
-| Clock of the publication windows | the time zone of the MySQL server | UTC, the session sqlx opens; see [installation.md](installation.md#the-time-zone) |
+| Clock of the publication windows | the time zone of the MySQL server | the one the application gives to the session (`APP_TIMEZONE`), UTC when it gives none; see [installation.md](installation.md#the-time-zone) |
 | Errors of the translations | messages | `TranslationError` |
 
 Not ported: the migrations and the upgrade of the database, done by the PHP; the storage of the files (`FileService`);

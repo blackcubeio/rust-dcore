@@ -32,7 +32,9 @@ sea-orm = { version = "2.0", features = ["sqlx-mysql", "runtime-tokio-rustls"] }
 
 ## Time zone
 
-Dates written in UTC (`now()`, `src/entity.rs`), publication windows compared with `NOW()`. sqlx sends `time_zone=+00:00` to each MySQL session by default: both agree. PHP keeps the zone of the server for `NOW()`: on a server that is not in UTC, PHP and Rust publish some hours apart. `options.map_sqlx_mysql_opts(|options| options.timezone(None))` on the `ConnectOptions` of sea-orm follows the server as PHP does. The dates are `NaiveDateTime`: no conversion is made.
+`dateStart` / `dateEnd` are days typed by an editor (`00:00:01`, `23:59:59`), stored without a zone and compared with `NOW()`, the clock of the session. sqlx sends `time_zone=+00:00` to each MySQL session by default, which is the wrong clock for them. The application sets the zone of its editors from its environment, `APP_TIMEZONE=Europe/Paris`: `options.map_sqlx_mysql_opts(move |options| options.timezone(timezone.clone()))` on the `ConnectOptions` of sea-orm, `timezone: Option<String>`; `None` follows the server, as PHP without the variable. The crate reads no environment variable itself. The zone must be a name the server knows, else the connection fails.
+
+Only `NOW()` depends on it: the columns are `DATETIME`, read as `NaiveDateTime`, never converted. `dateCreate` / `dateUpdate` are written in UTC by `now()` (`src/entity.rs`), as in PHP: do not compare them with `NOW()`.
 
 ## Errors
 

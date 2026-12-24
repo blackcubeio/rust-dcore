@@ -95,23 +95,31 @@ itself.
 
 ### The time zone
 
-The dates are written in UTC, and the publication windows are compared with `NOW()`. sqlx opens its MySQL sessions in
-UTC: the two agree, whatever the time zone of the server.
+`dateStart` and `dateEnd` are whole days, as the editor types them in dboard: a page that starts on March 1st holds
+`2027-03-01 00:00:01`, without a time zone. They are compared with `NOW()`, the clock of the MySQL session — and sqlx
+opens its sessions in UTC: in Paris, the page would open one or two hours late.
 
-The PHP compares with the time zone of the server. On a server that is not in UTC, the two sites publish a page some
-hours apart. To follow the server as the PHP does:
+The application gives the time zone of its editors to the session, from its environment (`APP_TIMEZONE=Europe/Paris`):
 
 ```rust,no_run
 use sea_orm::{ConnectOptions, Database, DatabaseConnection, DbErr};
 
 async fn connect(url: &str) -> Result<DatabaseConnection, DbErr> {
+    let timezone = std::env::var("APP_TIMEZONE").ok().filter(|timezone| !timezone.is_empty());
     let mut options = ConnectOptions::new(url);
 
-    options.map_sqlx_mysql_opts(|options| options.timezone(None));
+    options.map_sqlx_mysql_opts(move |options| options.timezone(timezone.clone()));
 
     Database::connect(options).await
 }
 ```
+
+Without the variable, `None` leaves the time zone of the server, as the PHP does.
+
+- The server must know the name: `SELECT CONVERT_TZ('2027-01-01 00:00:00', 'UTC', 'Europe/Paris')` must not give `NULL`.
+  An unknown name is an error of the connection.
+- Only `NOW()` changes. The dates of the CMS are `DATETIME` columns read as `NaiveDateTime`: no conversion is made, and
+  `dateCreate` / `dateUpdate` are still written in UTC, as in the PHP.
 
 ## Tests
 
