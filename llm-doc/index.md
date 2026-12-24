@@ -6,14 +6,15 @@
 
 | | |
 |---|---|
-| Crate | `blackcube-dcore`, edition 2024, `rust-version` 1.94 |
-| Configuration | `DcoreConfiguration` (`new`, `with_cache`, `with_file_urls`), `Dcore` (`new`, `database`, `scope`), `DcoreScope`, `set_table_prefix`, `DEFAULT_CACHE_PREFIX` |
+| Crate | `blackcube-dcore`, edition 2024, `rust-version` 1.99 |
+| Configuration | `DcoreConfiguration` (`new`, `with_cache`, `with_file_provider`, `with_cache_file`), `Dcore` (`new`, `database`, `scope`, `file_provider`, `cache_file`), `DcoreScope`, `set_table_prefix`, `DEFAULT_CACHE_PREFIX` |
 | Records | `Records` (`entities()` / `models()` of a scope), `RecordsKind`, `ScopedQuery`, `DcoreEntity`; `models::*`, a module for each table |
-| Free properties | `ElasticSchemas`, `ElasticSchema`, `Elastic`, trait `ElasticRecord` |
+| Free properties | `ElasticSchemas`, `ElasticSchema`, `Elastic`, traits `ElasticRecord` and `ElasticModel` |
+| Files | `FileService`, `FileValues`, `scope.file_url()`, `blackcube_dcore::fileprovider` |
 | Writing | `OrderedLinks`, trait `OrderedLink`, `TranslationError`; `hazeltree`, the crate `blackcube-hazeltree` re-exported |
 | Links | `Link`, `Element`, `ElementKind`, `ElementRoute`, `NotARoute` |
 | SEO | `Site`, `Xeo`, `Alternate`; methods of `DcoreScope` |
-| Given by the application | traits `Cache` (`CacheError`, `MemoryCache` ready made) and `FileUrls` (`FileUrlError`), `PreviewData` (`Preview`) |
+| Given by the application | trait `Cache` (`CacheError`, `MemoryCache` ready made), `FileProvider` and `CacheFile` of `blackcube-fileprovider` (`blackcube_dcore::fileprovider`), `PreviewData` (`Preview`) |
 | Other | module `content_helper`, `DcoreError` |
 | Requires | `sea-orm` 2.0 without default features: the application brings the driver and the runtime |
 | PHP counterpart | `blackcube/dcore` |
@@ -40,6 +41,6 @@
 | `queries.md` | `ScopedQuery`, the condition of each scope, `navigate()`, the cache, the search. | before writing a query |
 | `links.md` | `Slug`, `Link`, `ElementRoute`, `Records::url()`, hosts, parameters, handlers. | before writing a URL |
 | `xeo.md` | `xeo()`, `json_ld()`, `robots()`, `sitemap()`, `markdown()`, `llms()`: sources and rules. | before touching the SEO |
-| `files.md` | The trait `FileUrls`, the paths of the files. | before showing a stored file |
+| `files.md` | The URL of a stored file, `FileService`, the paths of the files. | before showing or storing a file |
 | `integration.md` | Cargo, wiring, time zone, tests and measurements. | before plugging the crate in or running its tests |
 | `extension.md` | A table of the application, a cache, how the crate is changed. | before extending |

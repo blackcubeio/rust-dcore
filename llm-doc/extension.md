@@ -4,7 +4,7 @@
 |---|---|
 | a table of the application, with the scopes and the cache | `DcoreEntity` on its entity |
 | another cache | the trait `Cache` |
-| the URLs of the files | the trait `FileUrls` (`files.md`) |
+| another storage of the files (S3…), another cache folder | the `FileProvider` and the `CacheFile` given to `DcoreConfiguration` (`files.md`) |
 | a condition of the application | `filter()`, `modify()` on a `ScopedQuery` |
 | what `ScopedQuery` does not do | `into_select()`, then sea-orm |
 | an ordered link table | the trait `OrderedLink` can be implemented, but `OrderedLinks` is only built by the methods of the crate |

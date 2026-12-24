@@ -36,7 +36,8 @@ async fn start(url: &str) -> Result<Dcore, DbErr> {
 | `database` | the connection of sea-orm |
 | `cache` | where the results a visitor reads are kept, `with_cache()`; without one nothing is kept |
 | `cache_prefix` | what goes before each key of the cache — `rust.` by default: the PHP and the Node keep their own entries in the same server |
-| `file_urls` | what gives the public URL of a stored file, `with_file_urls()`; see [files.md](files.md) |
+| `file_provider` | the files of the contents, `with_file_provider()`; see [files.md](files.md) |
+| `cache_file` | what gives the public URL of a stored file, `with_cache_file()`; without one, asking for such a URL is refused |
 
 ### The scope of a request
 

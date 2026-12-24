@@ -3,36 +3,17 @@
 
 mod support;
 
-use std::sync::Arc;
-
-use async_trait::async_trait;
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD;
+use blackcube_dcore::fileprovider::{FileConfig, Filesystem};
 use blackcube_dcore::models::{content, host};
-use blackcube_dcore::{Dcore, DcoreConfiguration, DcoreScope, Element, FileUrlError, FileUrls, RecordsKind, Site};
+use blackcube_dcore::{Dcore, DcoreConfiguration, DcoreScope, Element, RecordsKind, Site};
 use sea_orm::{ColumnTrait, DatabaseConnection};
 use serde_json::{Value, json};
-use support::{dcore, execute, fixture, insert_rows, node};
-
-/// The files of the measure: the URLs the cache of files of the PHP gave them, by path and width.
-struct MeasuredFiles;
-
-#[async_trait]
-impl FileUrls for MeasuredFiles {
-    async fn url(&self, path: &str, width: Option<u32>) -> Result<Option<String>, FileUrlError> {
-        let url = match (path, width) {
-            ("@blfs/seo/author.png", Some(96)) => Some("author-fe6671"),
-            ("@blfs/seo/hero.png", None) => Some("hero-c000ed"),
-            ("@blfs/seo/logo.png", None) => Some("logo-8ace44"),
-            ("@blfs/seo/photo.png", None) => Some("photo-af0ada"),
-            ("@blfs/seo/photo.png", Some(1200)) => Some("photo-bbff03"),
-            ("@blfs/seo/missing.png", _) => None,
-            other => return Err(format!("no measure of the file {other:?}").into()),
-        };
-
-        Ok(url.map(|name| format!("/cache/seo/{name}.png")))
-    }
-}
+use support::{Files, dcore, execute, files, fixture, insert_rows, node};
 
 struct MeasuredSite {
+    files: Files,
     scope: DcoreScope,
     dcore: Dcore,
     rows: Value,
@@ -55,13 +36,31 @@ async fn write_site(database: &DatabaseConnection) -> MeasuredSite {
         .await;
         insert_rows(database, table, rows.as_array().expect("the rows")).await;
     }
-    let dcore = Dcore::new(DcoreConfiguration::new(database.clone()).with_file_urls(Arc::new(MeasuredFiles)));
+    let measured: Value = fixture("php-seo.json");
+    let files = files();
+    let png = STANDARD
+        .decode(measured["png"].as_str().expect("an image"))
+        .expect("an image");
+
+    // The stored files of the measure: the same image under each of its paths
+    for path in measured["files"].as_array().expect("the files") {
+        files
+            .file_provider
+            .write(path.as_str().expect("a path"), &png, FileConfig::default())
+            .await
+            .expect("a stored file");
+    }
+    let configuration = DcoreConfiguration::new(database.clone())
+        .with_file_provider(files.file_provider.clone())
+        .with_cache_file(files.cache_file.clone());
+    let dcore = Dcore::new(configuration);
 
     MeasuredSite {
+        files,
         scope: dcore.scope(None),
         dcore,
         rows,
-        measured: fixture("php-seo.json"),
+        measured,
     }
 }
 
@@ -98,6 +97,9 @@ async fn the_site_gives_what_the_php_gives() {
     compare_llms(&site).await;
     compare_robots(&site).await;
     compare_sitemap(&site).await;
+
+    // The derived files the cache of files wrote, under the names the PHP gave them
+    assert_eq!(json!(site.files.tree("cache")), site.measured["cached"]);
 }
 
 async fn compare_xeo(site: &MeasuredSite) {

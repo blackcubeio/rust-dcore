@@ -15,6 +15,8 @@ The port of `blackcube/dcore` 2.0.0.
   belongs to it.
 - SEO: the metadata of a page, JSON-LD, `robots.txt`, `sitemap.xml`, the markdown of a page, `llms.txt` and
   `llms-full.txt`, byte for byte the ones of the PHP.
+- Files, on `blackcube-fileprovider`: the URL of a stored file by its cache of files, and `FileService` — the files of
+  the free properties moved under their owner, copied with a duplicated bloc, deleted with it.
 - Not ported: the migrations and the upgrades of the database, the add-ons, the import and the export.
 - Documentation: `docs/` for developers, `llm-doc/` for LLMs, shipped in the crate; the examples of `docs/` are compiled by
   the tests.

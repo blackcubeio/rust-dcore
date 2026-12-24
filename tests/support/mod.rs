@@ -6,12 +6,14 @@
 
 use std::path::Path;
 
+use blackcube_dcore::fileprovider::{CacheFile, CacheFileOptions, FileProvider, FileProviderOptions, FilesystemConfig};
 use blackcube_dcore::{Dcore, DcoreConfiguration, DcoreEntity, set_table_prefix};
 use blackcube_hazeltree::TreeHelper;
 use blackcube_php_compat::php_float;
 use sea_orm::{ConnectOptions, ConnectionTrait, Database, DatabaseConnection, DbBackend, Statement};
 use serde::de::DeserializeOwned;
 use serde_json::Value;
+use tempfile::TempDir;
 use tokio::sync::{Mutex, MutexGuard};
 
 pub const TABLE_PREFIX: &str = "rustDcore_";
@@ -158,4 +160,69 @@ fn insertion(name: &str, create: &str, row: &Value) -> String {
         columns.join(", "),
         values.join(", ")
     )
+}
+
+/// Two local filesystems (`@blfs` in `fs`, `@bltmp` in `tmp`) and a cache of files (`cache`, served under `/cache`) in a
+/// temporary folder, gone with the value.
+pub struct Files {
+    pub root: TempDir,
+    pub file_provider: FileProvider,
+    pub cache_file: CacheFile,
+}
+
+pub fn files() -> Files {
+    let root = tempfile::tempdir().expect("a temporary folder");
+    let folder = |name: &str| {
+        let folder = root.path().join(name);
+
+        std::fs::create_dir(&folder).expect("a folder");
+
+        folder.to_str().expect("a path").to_owned()
+    };
+    let file_provider = FileProvider::new(FileProviderOptions {
+        filesystems: vec![
+            ("@blfs".to_owned(), FilesystemConfig::Local { path: folder("fs") }),
+            ("@bltmp".to_owned(), FilesystemConfig::Local { path: folder("tmp") }),
+        ],
+        ..FileProviderOptions::default()
+    })
+    .expect("a file provider");
+    let cache_file = CacheFile::new(CacheFileOptions {
+        file_provider: file_provider.clone(),
+        cache_path: Some(folder("cache")),
+        cache_url: Some("/cache".to_owned()),
+    });
+
+    Files {
+        root,
+        file_provider,
+        cache_file,
+    }
+}
+
+impl Files {
+    /// The files under a folder of the root — `fs`, `tmp`, `cache` —, each with its path from it, sorted.
+    pub fn tree(&self, folder: &str) -> Vec<String> {
+        let root = self.root.path().join(folder);
+        let mut files = Vec::new();
+        let mut folders = vec![root.clone()];
+
+        while let Some(folder) = folders.pop() {
+            for entry in std::fs::read_dir(&folder).expect("a folder") {
+                let path = entry.expect("an entry").path();
+
+                match path.is_dir() {
+                    true => folders.push(path),
+                    false => {
+                        let path = path.strip_prefix(&root).expect("a path under the root");
+
+                        files.push(path.to_str().expect("a path").to_owned());
+                    }
+                }
+            }
+        }
+        files.sort();
+
+        files
+    }
 }

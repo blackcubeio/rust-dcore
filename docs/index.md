@@ -28,7 +28,7 @@ MariaDB.
 | [queries.md](queries.md) | The scopes, the cache of the results, the search, the pagination |
 | [links.md](links.md) | Slugs, links, routes of the elements, hosts, parameters |
 | [seo.md](seo.md) | Metadata, JSON-LD, robots, sitemap, markdown, llms.txt |
-| [files.md](files.md) | The URLs of the stored files |
+| [files.md](files.md) | The stored files and their URLs |
 
 ## When to use what
 
@@ -60,12 +60,12 @@ MariaDB.
 | What the package is given | `Blackcube\Injector\Injector` | `DcoreConfiguration` |
 | What is read once for a request | static properties | the scope |
 | Free properties | properties of the record | `ElasticSchemas::read()`, which gives an `Elastic` |
-| Stored files | `CacheFile::from($path)` | the trait `FileUrls`, given by the application |
+| Stored files | `CacheFile::from($path)`, `FileService` | `CacheFile` of `blackcube-fileprovider`, `FileService`; see [files.md](files.md) |
 | Preview | a context read by a manager | `PreviewData`, given to `scope()` |
 | Relevance of a search | read on the record | orders the results, is not given |
 | Pagination | `ActiveQueryPaginator` | `count()`, `limit()`, `offset()`, or the paginator of sea-orm |
 | Clock of the publication windows | the session the application opens | the session the application opens (`APP_TIMEZONE`), the time zone of the server without it; see [installation.md](installation.md#the-time-zone) |
 | Errors of the translations | messages | `TranslationError` |
 
-Not ported: the migrations and the upgrade of the database, done by the PHP; the storage of the files (`FileService`);
+Not ported: the migrations and the upgrade of the database, done by the PHP;
 the import and the export; the refresh of the Xeo; the generation of the slugs; the add-ons.

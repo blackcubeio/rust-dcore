@@ -63,7 +63,7 @@ async fn read(database: DatabaseConnection) -> Result<(), DcoreError> {
 | [docs/queries.md](docs/queries.md) | The scopes, the cache of the results, the search, the pagination |
 | [docs/links.md](docs/links.md) | Slugs, links, routes of the elements, hosts, parameters |
 | [docs/seo.md](docs/seo.md) | Metadata, JSON-LD, robots, sitemap, markdown, llms.txt |
-| [docs/files.md](docs/files.md) | The URLs of the stored files |
+| [docs/files.md](docs/files.md) | The stored files and their URLs |
 
 ## Related packages
 

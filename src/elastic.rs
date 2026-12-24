@@ -2,9 +2,13 @@
 
 use std::collections::HashMap;
 
+use async_trait::async_trait;
+use sea_orm::{ActiveModelTrait, ActiveValue, IntoActiveModel, ModelTrait};
 use serde_json::{Map, Value};
 
+use crate::dcore::DcoreScope;
 use crate::element::Element;
+use crate::error::DcoreError;
 use crate::models::{bloc, content, elastic_schema, global_xeo, tag};
 
 /// The schemas of the site, by id.
@@ -76,6 +80,19 @@ impl ElasticSchema {
         &self.names
     }
 
+    /// The names of the properties that keep files: the ones whose format is `file` or `files`.
+    pub fn file_fields(&self) -> Vec<String> {
+        let schema = self.json();
+        let properties = schema["properties"].as_object();
+        let file_fields = properties.into_iter().flatten().filter_map(|(name, property)| {
+            let is_file = matches!(property["format"].as_str(), Some("file" | "files"));
+
+            is_file.then(|| name.clone())
+        });
+
+        file_fields.collect()
+    }
+
     /// The JSON Schema, `null` when it cannot be read.
     pub fn json(&self) -> Value {
         self.record
@@ -94,8 +111,35 @@ pub trait ElasticRecord {
     fn schema_id(&self) -> Option<i64>;
 }
 
+/// A record whose free properties are written back to its row.
+#[async_trait]
+pub trait ElasticModel: ElasticRecord + ModelTrait + Send + Sync {
+    /// Gives the record the JSON of its properties ([`Elastic::to_json`]); the row is not written.
+    fn set_extras(&mut self, extras: String);
+
+    /// Writes the properties of the record in its row, and reads the record back from it.
+    async fn save_extras(&mut self, scope: &DcoreScope) -> Result<(), DcoreError>;
+}
+
 macro_rules! elastic_record {
     ($record:ty, $schema_id:expr) => {
+        #[async_trait]
+        impl ElasticModel for $record {
+            fn set_extras(&mut self, extras: String) {
+                self.extras = Some(extras);
+            }
+
+            async fn save_extras(&mut self, scope: &DcoreScope) -> Result<(), DcoreError> {
+                let mut row = self.clone().into_active_model();
+
+                row.extras = ActiveValue::Set(self.extras.clone());
+                *self = row.update(scope.database()).await?;
+                scope.forget_table_updates().await;
+
+                Ok(())
+            }
+        }
+
         impl ElasticRecord for $record {
             fn extras(&self) -> Option<&str> {
                 self.extras.as_deref()

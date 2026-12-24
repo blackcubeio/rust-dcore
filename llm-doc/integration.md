@@ -20,7 +20,7 @@ sea-orm = { version = "2.0", features = ["sqlx-mysql", "runtime-tokio-rustls"] }
 ```
 
 1. `set_table_prefix("…")` when the tables have a prefix, before the first query. It gives `false` when another prefix, or none, is already in use.
-2. `Dcore::new(DcoreConfiguration::new(database).with_cache(…).with_file_urls(…))`, once, in the state of the application.
+2. `Dcore::new(DcoreConfiguration::new(database).with_cache(…).with_file_provider(…).with_cache_file(…))`, once, in the state of the application.
 3. `dcore.scope(preview.as_ref())` for each request: in a middleware or an extractor, cloned to whoever reads.
 
 | `DcoreConfiguration` | Default |
@@ -28,7 +28,8 @@ sea-orm = { version = "2.0", features = ["sqlx-mysql", "runtime-tokio-rustls"] }
 | `database: DatabaseConnection` | required |
 | `cache: Option<Arc<dyn Cache>>` | `None`: nothing is kept |
 | `cache_prefix: String` | `rust.` (`DEFAULT_CACHE_PREFIX`); a public field, no `with_…` |
-| `file_urls: Option<Arc<dyn FileUrls>>` | `None`: no URL |
+| `file_provider: Option<FileProvider>` | `None`: `dcore.file_provider()` is refused |
+| `cache_file: Option<CacheFile>` | `None`: the URL of a stored file is refused (`DcoreError::Configuration`) |
 
 ## Time zone
 
@@ -38,7 +39,7 @@ Only `NOW()` depends on it: the columns are `DATETIME`, read as `NaiveDateTime`,
 
 ## Errors
 
-`DcoreError`: `Db(DbErr)`, `Tree(HazeltreeError)`, `Translation(TranslationError)`, `Cache(…)`, `File(…)`, `Json(serde_json::Error)`. The absence of a row is an `Option`, not an error, but for the element a translation names (`TranslationError::NotFound`).
+`DcoreError`: `Db(DbErr)`, `Tree(HazeltreeError)`, `Translation(TranslationError)`, `Cache(…)`, `File(FileProviderError)`, `Configuration(&str)` (a file provider or a cache of files dcore was not given), `Json(serde_json::Error)`. The absence of a row is an `Option`, not an error, but for the element a translation names (`TranslationError::NotFound`).
 
 ## Tests
 
@@ -51,7 +52,8 @@ Only `NOW()` depends on it: the columns are `DATETIME`, read as `NaiveDateTime`,
 | `tests/cache.rs` | what is kept and until when; the state of the preview |
 | `tests/routes.rs` | routes, links, hosts, parameters, free properties |
 | `tests/content_helper.rs` | the conversions of the texts, `strip_tags()` |
-| `tests/seo.rs` | metadata, JSON-LD, robots, sitemap, markdown, llms |
+| `tests/seo.rs` | metadata, JSON-LD, robots, sitemap, markdown, llms; the files written in the cache of files |
+| `tests/files.rs` | `FileService`, the 27 steps of `php-files.json`, on two local filesystems in a temporary folder |
 | `tests/writing.rs` | ordered links, tags, translations, deletion, dates, search |
 
 `tests/support/php-*.json`: the measurements of `@blackcube/dcore`, copied as they are; `php-strip-tags.json` is the one of `@blackcube/php-compat`; `node-seo-site.json`: the rows of the site the SEO was measured on. Never edit one to make a test pass. The Rust examples of `README.md` and `docs/` are compiled by the doctests (`documentation`, `src/lib.rs`).
