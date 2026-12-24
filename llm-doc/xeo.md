@@ -29,7 +29,7 @@ Empty unless the slug has an active Xeo. Base URL: `https://<name of the host>` 
 | `jsonld_type` of the Xeo | name, headline, description, image from the first active SEO bloc of the schema `Hero`, else from the Xeo; `inLanguage`, `author`, `speakable`, `keywords`, `isAccessibleForFree` |
 | `FAQPage`, `ImageObject`, `VideoObject` | the active SEO blocs of the schemas `FAQ`, `Image`, `Video` |
 
-The images go through `FileUrls` (`files.md`).
+The images go through `scope.file_url()` (`files.md`).
 
 ## Documents
 

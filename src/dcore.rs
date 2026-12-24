@@ -2,6 +2,7 @@ use std::collections::HashMap;
 use std::sync::Arc;
 use std::time::Duration;
 
+use blackcube_fileprovider::{CacheFile, FileProvider};
 use chrono::NaiveDateTime;
 use sea_orm::{DatabaseConnection, EntityTrait, QuerySelect};
 use tokio::sync::{Mutex, OnceCell};
@@ -10,7 +11,6 @@ use crate::cache::Cache;
 use crate::elastic::ElasticSchemas;
 use crate::entity::DcoreEntity;
 use crate::error::DcoreError;
-use crate::files::FileUrls;
 use crate::models::{elastic_schema, host, parameter};
 use crate::preview::{Preview, PreviewData};
 use crate::records::{Records, RecordsKind};
@@ -24,8 +24,10 @@ pub struct DcoreConfiguration {
     /// Where the results a visitor reads are kept, `None` to read them each time.
     pub cache: Option<Arc<dyn Cache>>,
     pub cache_prefix: String,
-    /// What gives the URLs of the stored files, `None` when the site shows none.
-    pub file_urls: Option<Arc<dyn FileUrls>>,
+    /// The files of the contents (`@blfs`, `@bltmp`), `None` when the application stores none.
+    pub file_provider: Option<FileProvider>,
+    /// What gives the public URL of a stored file: asked by the JSON-LD and by the Markdown of a page.
+    pub cache_file: Option<CacheFile>,
 }
 
 impl DcoreConfiguration {
@@ -34,12 +36,19 @@ impl DcoreConfiguration {
             database,
             cache: None,
             cache_prefix: DEFAULT_CACHE_PREFIX.to_owned(),
-            file_urls: None,
+            file_provider: None,
+            cache_file: None,
         }
     }
 
-    pub fn with_file_urls(mut self, file_urls: Arc<dyn FileUrls>) -> Self {
-        self.file_urls = Some(file_urls);
+    pub fn with_file_provider(mut self, file_provider: FileProvider) -> Self {
+        self.file_provider = Some(file_provider);
+
+        self
+    }
+
+    pub fn with_cache_file(mut self, cache_file: CacheFile) -> Self {
+        self.cache_file = Some(cache_file);
 
         self
     }
@@ -66,6 +75,24 @@ impl Dcore {
 
     pub fn database(&self) -> &DatabaseConnection {
         &self.configuration.database
+    }
+
+    /// The files of the contents; refused when dcore was given none.
+    pub fn file_provider(&self) -> Result<&FileProvider, DcoreError> {
+        self.configuration
+            .file_provider
+            .as_ref()
+            .ok_or(DcoreError::Configuration(
+                "Dcore was given no file provider. Give one with DcoreConfiguration::with_file_provider() to reach the stored files.",
+            ))
+    }
+
+    /// What gives the public URL of a stored file (`Blackcube\FileProvider\CacheFile`); refused when dcore was given
+    /// none.
+    pub fn cache_file(&self) -> Result<&CacheFile, DcoreError> {
+        self.configuration.cache_file.as_ref().ok_or(DcoreError::Configuration(
+            "Dcore was given no cache file. Give one with DcoreConfiguration::with_cache_file() to read the URL of a stored file.",
+        ))
     }
 
     /// The CMS as one request sees it: what is read once for a request is kept until the scope is dropped.
@@ -185,14 +212,19 @@ impl DcoreScope {
             .or_else(|| read(name.to_owned())))
     }
 
-    /// The public URL of a stored file, `None` without the file.
+    /// The public URL of a stored file, written in the cache of files when it is not there yet; `None` without the
+    /// file.
     ///
     /// * `width` — the width an image is scaled to
     pub async fn file_url(&self, path: &str, width: Option<u32>) -> Result<Option<String>, DcoreError> {
-        match &self.content.dcore.configuration.file_urls {
-            Some(file_urls) => file_urls.url(path, width).await.map_err(DcoreError::File),
-            None => Ok(None),
-        }
+        let file = self.content.dcore.cache_file()?.from(path);
+        let file = match width {
+            Some(width) => file.scale(Some(width), None),
+            None => file,
+        };
+        let url = file.get_url().await?;
+
+        Ok(Some(url).filter(|url| url.is_empty() == false))
     }
 
     /// Every host, read once.

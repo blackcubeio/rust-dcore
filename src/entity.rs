@@ -35,6 +35,13 @@ pub(crate) fn table_name(name: &'static str) -> &'static str {
     })
 }
 
+/// The name of a table without the prefix of the site: `contents` for `site_contents`.
+pub(crate) fn bare_table_name(name: &str) -> &str {
+    let prefix = TABLE_PREFIX.get().map(String::as_str).unwrap_or_default();
+
+    name.strip_prefix(prefix).unwrap_or(name)
+}
+
 /// Declares the `Entity` of a table whose name carries the prefix of the site.
 macro_rules! dcore_table {
     ($name:literal) => {

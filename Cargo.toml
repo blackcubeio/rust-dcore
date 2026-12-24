@@ -2,7 +2,7 @@
 name = "blackcube-dcore"
 version = "1.0.0"
 edition = "2024"
-rust-version = "1.94"
+rust-version = "1.99"
 description = "Blackcube dcore: the data layer of the Blackcube CMS on sea-orm — the models, what a visitor may see of them, their cache, the links and routes of the elements, the SEO. Port of blackcube/dcore."
 authors = ["Philippe Gaultier <philippe@blackcube.io>"]
 license = "BSD-3-Clause"
@@ -15,6 +15,7 @@ include = ["src/**", "tests/*.rs", "tests/support/**", "docs/**", "llm-doc/**", 
 
 [dependencies]
 async-trait = "0.1"
+blackcube-fileprovider = { version = "1.1", default-features = false }
 blackcube-hazeltree = "1.0"
 chrono = { version = "0.4", features = ["serde"] }
 entities = "1"
@@ -31,9 +32,12 @@ tokio = { version = "1", features = ["sync"] }
 tracing = "0.1"
 
 [dev-dependencies]
+base64 = "0.22"
+blackcube-fileprovider = "1.1"
 blackcube-php-compat = "1.0"
 dotenvy = "0.15"
 sea-orm = { version = "2.0.4", features = ["sqlx-mysql", "runtime-tokio-rustls"] }
+tempfile = "3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
 [lints.clippy]
