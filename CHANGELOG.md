@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-24
+
 The port of `blackcube/dcore` 2.0.0.
 
 - The 25 tables of the CMS and their relations, on sea-orm and `blackcube-hazeltree`; the free properties of a record,
