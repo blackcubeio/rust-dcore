@@ -17,6 +17,13 @@ blackcube-dcore = "1.0"
 
 It works with `sea-orm` `2.0`; the application brings the driver and the runtime of sea-orm.
 
+## Getting started
+
+The [Rust starter](https://github.com/blackcubeio/rust-starter) is a complete site on this crate, with
+`blackcube-ssr` and `axum-cms`. The same starter exists for [Yii3](https://github.com/blackcubeio/starter),
+[Slim](https://github.com/blackcubeio/slim-starter), [Laravel](https://github.com/blackcubeio/laravel-starter) and
+[NestJS](https://github.com/blackcubeio/nestjs-starter).
+
 ## Usage
 
 `Dcore` is built once and shared; a scope is what one request sees of it.
