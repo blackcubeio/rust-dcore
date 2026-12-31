@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-31
+
+- README: a Getting started section that links the starters.
+
 ## [1.0.0] - 2026-12-24
 
 The port of `blackcube/dcore` 2.0.0.
