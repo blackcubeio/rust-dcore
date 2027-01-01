@@ -12,7 +12,7 @@ Documentation: [docs/](https://github.com/blackcubeio/rust-dcore/blob/main/docs/
 
 ```toml
 [dependencies]
-blackcube-dcore = "1.0"
+blackcube-dcore = "1.1"
 ```
 
 It works with `sea-orm` `2.0`; the application brings the driver and the runtime of sea-orm.

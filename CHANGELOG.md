@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.1.0] - 2027-01-01
+
+- `type::Model::no_language`: the `noLanguage` column of `types`, added by `blackcube/dcore` 2.1.0. The table has to
+  carry the column: reading a type fails on a base that has not been migrated.
+
 ## [1.0.1] - 2026-12-31
 
 - README: a Getting started section that links the starters.

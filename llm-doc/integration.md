@@ -15,7 +15,7 @@ The application brings: the driver and the runtime of sea-orm, the cache, the UR
 
 ```toml
 [dependencies]
-blackcube-dcore = "1.0"
+blackcube-dcore = "1.1"
 sea-orm = { version = "2.0", features = ["sqlx-mysql", "runtime-tokio-rustls"] }
 ```
 
