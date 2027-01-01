@@ -4,7 +4,7 @@
 
 ```toml
 [dependencies]
-blackcube-dcore = "1.0"
+blackcube-dcore = "1.1"
 sea-orm = { version = "2.0", features = ["sqlx-mysql", "runtime-tokio-rustls"] }
 ```
 
