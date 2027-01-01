@@ -5,7 +5,7 @@ mod support;
 
 use std::collections::BTreeMap;
 
-use blackcube_dcore::models::{content, slug};
+use blackcube_dcore::models::{content, slug, r#type};
 use blackcube_dcore::{DcoreScope, Element, ElementKind, ElementRoute, Link, Records};
 use sea_orm::{ColumnTrait, DatabaseConnection};
 use serde_json::{Value, json};
@@ -521,4 +521,21 @@ async fn the_free_properties_of_a_row_of_the_php_are_read() {
         elastic.to_json(),
         r#"{"email":"row@example.com","telephone":"0600000000"}"#
     );
+}
+
+#[tokio::test]
+async fn a_type_says_whether_the_language_of_its_elements_is_left_out() {
+    let (dcore, _guard) = dcore().await;
+    let created = "2026-01-01 00:00:00";
+    let types = [
+        json!({"id": 1, "name": "page", "handler": "page", "dateCreate": created}),
+        json!({"id": 2, "name": "language router", "handler": "redirect-lang", "noLanguage": 1, "dateCreate": created}),
+    ];
+
+    insert_rows(dcore.database(), "types", &types).await;
+    let read =
+        measured_rows::<r#type::Entity>(dcore.database(), "SELECT * FROM `rustDcore_types` ORDER BY `id`").await;
+    let left_out: Vec<bool> = read.iter().map(|r#type| r#type.no_language).collect();
+
+    assert_eq!(left_out, [false, true]);
 }
