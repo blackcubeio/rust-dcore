@@ -18,7 +18,7 @@
 | `parameter` | `parameters` | key `domain` + `name`; `value` | |
 | `menu` | `menus` | `id`, `name`, `host_id`, `language_id`, tree, `route`, `query_string`, `active` | `host`, `language` |
 | `llm_menu` | `llmMenus` | `id`, `name`, `description`, `content_id`, `tag_id`, tree | `content`, `tag` |
-| `r#type` | `types` | `id`, `name`, `handler`, `content_allowed`, `tag_allowed` | `type_elastic_schemas`, `elastic_schemas` |
+| `r#type` | `types` | `id`, `name`, `handler`, `content_allowed`, `tag_allowed`, `no_language` (the language of an element of this type is left out of the request) | `type_elastic_schemas`, `elastic_schemas` |
 | `elastic_schema` | `elasticSchemas` | `id`, `name`, `schema`, `md_mapping`, `view`, `kind`, `builtin`, `hidden`, `order`, `active` | `type_elastic_schemas`, `regular_schema_schemas`, `xeo_schema_schemas`, `types` |
 | `author` | `authors` | `id`, `firstname`, `lastname`, `email`, `job_title`, `works_for`, `knows_about`, `same_as`, `url`, `image`, `active` | `contents`, `tags`, `content_authors`, `tag_authors` |
 | `content_bloc`, `tag_bloc`, `xeo_bloc` | `contents_blocs`, `tags_blocs`, `xeos_blocs` | the two ids, `order` | the two records |

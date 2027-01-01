@@ -19,6 +19,8 @@ pub struct Model {
     pub tag_allowed: bool,
     pub date_create: NaiveDateTime,
     pub date_update: Option<NaiveDateTime>,
+    /// Whether the language of an element of this type is left out of the request.
+    pub no_language: bool,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]
